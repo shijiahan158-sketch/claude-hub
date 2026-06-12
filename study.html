@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>背单词 · claudehub</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<div class="study-wrap">
+  <div class="study-top">
+    <div class="seg" id="modeSeg">
+      <button class="on">🎴 逐词</button>
+      <button onclick="location.href='words.html?exam='+CH.curExam()">📋 词表</button>
+    </div>
+    <span class="badge blue" id="examTag"></span>
+  </div>
+
+  <div class="study-top">
+    <span class="badge" id="counter">0 / 0</span>
+    <div class="progress-line"><i id="prog" style="width:0%"></i></div>
+    <span class="badge green" id="knownCount">认识 0</span>
+  </div>
+
+  <div class="flash" id="flash">
+    <div class="word" id="word">加载中…</div>
+    <div class="phon" id="phon"></div>
+    <button class="speak" id="speakBtn" aria-label="发音"></button>
+    <div class="mean hidden" id="mean"></div>
+  </div>
+
+  <div class="study-actions">
+    <button class="btn btn-ghost btn-lg" id="unknownBtn" style="color:var(--danger)">不认识 (↓)</button>
+    <button class="btn btn-accent btn-lg" id="knownBtn">认识 (↑)</button>
+  </div>
+  <div class="study-actions" style="margin-top:10px">
+    <button class="btn btn-ghost" id="prevBtn">← 上一个</button>
+    <button class="btn btn-outline" id="revealBtn">看释义 (空格)</button>
+    <button class="btn btn-primary" id="nextBtn">下一个 →</button>
+  </div>
+  <p class="kbd-hint"><span class="kbd">↑</span> 认识 · <span class="kbd">↓</span> 不认识 · <span class="kbd">←</span> <span class="kbd">→</span> 翻词 · <span class="kbd">空格</span> 看释义</p>
+</div>
+
+<script src="assets/app.js"></script>
+<script>
+  CH.mountChrome('study');
+  var ex = CH.curExam();
+  document.getElementById('examTag').textContent = CH.EXAMS[ex].label;
+  var RKEY = 'ch-study-'+ex;          // {word: 'known'|'unknown'}
+  var results = JSON.parse(localStorage.getItem(RKEY)||'{}');
+  var deck=[], idx=0, revealed=false;
+
+  function start(){
+    deck = (window.DECK||[]).slice();
+    if(!deck.length){ noDeck(); return; }
+    idx=0; show();
+    bind();
+  }
+  function noDeck(){
+    document.getElementById('word').textContent='词库准备中';
+    document.getElementById('phon').textContent='';
+    document.getElementById('mean').textContent = CH.EXAMS[ex].label+' 词库即将上线，先试试四级/六级吧。';
+    document.getElementById('mean').classList.remove('hidden');
+    document.getElementById('speakBtn').style.display='none';
+  }
+  function cur(){ return deck[idx]; }
+  function show(){
+    var w=cur(); revealed=false;
+    document.getElementById('word').textContent=w.w;
+    document.getElementById('phon').textContent=w.ph?('/'+w.ph.replace(/^\/|\/$/g,'')+'/'):'';
+    var mean=document.getElementById('mean');
+    mean.textContent=w.mn; mean.classList.add('hidden');
+    document.getElementById('counter').textContent=(idx+1)+' / '+deck.length;
+    document.getElementById('prog').style.width=((idx+1)/deck.length*100)+'%';
+    updateKnown();
+  }
+  function reveal(){ document.getElementById('mean').classList.remove('hidden'); revealed=true; }
+  function updateKnown(){
+    var k=Object.keys(results).filter(function(x){return results[x]==='known'}).length;
+    document.getElementById('knownCount').textContent='认识 '+k;
+  }
+  function mark(state){
+    results[cur().w]=state; localStorage.setItem(RKEY,JSON.stringify(results));
+    reveal(); updateKnown();
+    setTimeout(next, 280);
+  }
+  function next(){ if(idx<deck.length-1){idx++;show();} else { finish(); } }
+  function prev(){ if(idx>0){idx--;show();} }
+  function finish(){
+    document.getElementById('flash').innerHTML =
+      '<div class="word" style="font-size:2rem">本组完成 🎉</div>'+
+      '<p style="color:var(--dim);margin-top:14px">已学 '+deck.length+' 词，认识 '+
+      Object.keys(results).filter(function(x){return results[x]==='known'}).length+' 个。</p>'+
+      '<div style="display:flex;gap:10px;justify-content:center;margin-top:22px">'+
+      '<a class="btn btn-ghost" href="words.html?exam='+ex+'">查看词表</a>'+
+      '<a class="btn btn-primary" href="dashboard.html?exam='+ex+'">回备考中心</a></div>';
+  }
+  function bind(){
+    document.getElementById('speakBtn').innerHTML=CH.svg('volume');
+    document.getElementById('speakBtn').onclick=function(){ CH.speak(cur().w); };
+    document.getElementById('knownBtn').onclick=function(){ mark('known'); };
+    document.getElementById('unknownBtn').onclick=function(){ mark('unknown'); };
+    document.getElementById('revealBtn').onclick=reveal;
+    document.getElementById('nextBtn').onclick=next;
+    document.getElementById('prevBtn').onclick=prev;
+    document.addEventListener('keydown',function(e){
+      if(e.key==='ArrowUp'){e.preventDefault();mark('known');}
+      else if(e.key==='ArrowDown'){e.preventDefault();mark('unknown');}
+      else if(e.key==='ArrowRight'){next();}
+      else if(e.key==='ArrowLeft'){prev();}
+      else if(e.key===' '){e.preventDefault();reveal();}
+    });
+  }
+
+  // load deck for exam (cet4/cet6 have files; ielts placeholder)
+  if(ex==='ielts'){ start(); }
+  else {
+    var s=document.createElement('script');
+    s.src='data/'+ex+'.js';
+    s.onload=start; s.onerror=noDeck;
+    document.head.appendChild(s);
+  }
+</script>
+</body>
+</html>

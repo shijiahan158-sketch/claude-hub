@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>备考中心 · claudehub</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<main class="wrap" style="padding:26px 22px 40px">
+
+  <!-- HERO -->
+  <div class="dash-hero">
+    <div class="dh-top">
+      <div class="exam-switch" id="examSwitch"></div>
+      <span class="badge" id="examDate" style="background:var(--paper)"></span>
+    </div>
+    <h1 id="greet">下午好，今天也要加油 👋</h1>
+    <p class="sub" id="examSub"></p>
+    <div class="countdown" id="countdown"></div>
+  </div>
+
+  <!-- 题型 -->
+  <section class="section" style="padding:34px 0 10px">
+    <div class="section-head"><div><h2>按题型专练</h2><p>哪里弱补哪里</p></div>
+      <a class="btn btn-ghost btn-sm" href="tests.html">全部真题 →</a></div>
+    <div class="grid g-5" id="skills"></div>
+  </section>
+
+  <!-- 真题实战 -->
+  <section class="section" style="padding:24px 0 10px">
+    <div class="section-head"><div><h2>真题实战</h2><p>整套模考，估分定位</p></div></div>
+    <div class="grid g-3" id="practice"></div>
+  </section>
+
+  <!-- 工具 -->
+  <section class="section" style="padding:24px 0 10px">
+    <div class="section-head"><div><h2>学习工具</h2></div></div>
+    <div class="grid g-3" id="tools"></div>
+  </section>
+
+  <!-- 打卡 + 计划 -->
+  <section class="section" style="padding:24px 0 10px">
+    <div class="grid g-2" style="align-items:start">
+      <div class="card">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:16px">
+          <span id="flameIc" style="color:var(--accent)"></span><h3 style="font-weight:800;font-size:1.15rem">本周打卡</h3>
+          <span class="badge green" style="margin-left:auto" id="streak"></span>
+        </div>
+        <div class="week" id="week"></div>
+      </div>
+      <div class="card">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
+          <span id="checkIc" style="color:var(--primary)"></span><h3 style="font-weight:800;font-size:1.15rem">今日计划</h3>
+          <span class="badge blue" style="margin-left:auto" id="planCount"></span>
+        </div>
+        <ul class="plan" id="plan"></ul>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<script src="assets/app.js"></script>
+<script>
+  CH.mountChrome('dashboard');
+  CH.mountFooter();
+  var ex = CH.curExam();
+
+  function render(){
+    var m = CH.EXAMS[ex];
+    // exam switch
+    document.getElementById('examSwitch').innerHTML = Object.keys(CH.EXAMS).map(function(k){
+      return '<button class="'+(k===ex?'on':'')+'" data-ex="'+k+'">'+CH.EXAMS[k].short+'</button>';
+    }).join('');
+    document.querySelectorAll('#examSwitch button').forEach(function(b){
+      b.onclick=function(){ ex=b.dataset.ex; localStorage.setItem('ch-exam',ex);
+        history.replaceState(null,'','dashboard.html?exam='+ex); render(); };
+    });
+    document.getElementById('examSub').textContent = '当前目标：'+m.label+'，坚持每天进步一点点。';
+    document.getElementById('examDate').textContent = '考试日 '+m.date;
+    // countdown
+    var d = CH.daysTo(m.date); if(d<0) d=0;
+    var wk = Math.floor(d/7), dd = d%7;
+    document.getElementById('countdown').innerHTML =
+      '<div class="cd-box"><b>'+d+'</b><span>天后开考</span></div>'+
+      '<div class="cd-box"><b>'+wk+'</b><span>周</span></div>'+
+      '<div class="cd-box"><b>'+dd+'</b><span>天</span></div>';
+  }
+  render();
+
+  // greet by time
+  var h=new Date().getHours();
+  document.getElementById('greet').textContent = (h<11?'早上好':h<18?'下午好':'晚上好')+'，今天也要加油 👋';
+
+  // skills
+  var SK=[
+    {k:'voc', t:'词汇', icon:'book',  href:function(){return 'words.html?exam='+ex},  p:62, color:'var(--voc)'},
+    {k:'lis', t:'听力', icon:'head',  href:function(){return 'tests.html?tab=listening'},p:40, color:'var(--lis)'},
+    {k:'read',t:'阅读', icon:'file',  href:function(){return 'tests.html?tab=reading'}, p:55, color:'var(--read)'},
+    {k:'wri', t:'写作', icon:'pen',   href:function(){return 'tests.html?tab=writing'}, p:28, color:'var(--wri)'},
+    {k:'tra', t:'翻译', icon:'globe', href:function(){return 'tests.html?tab=translation'},p:33,color:'var(--tra)'}
+  ];
+  document.getElementById('skills').innerHTML = SK.map(function(s){
+    return '<a class="skill-card" href="'+s.href()+'">'+
+      '<span class="sic">'+CH.svg(s.icon)+'</span>'+
+      '<h4>'+s.t+'</h4><span class="meta">已掌握 '+s.p+'%</span>'+
+      '<span class="bar"><i style="width:'+s.p+'%"></i></span></a>';
+  }).join('');
+
+  // practice
+  var PR=[
+    {t:'继续背单词',d:'上次进度待续，每天 30 词',icon:'book',href:function(){return 'study.html?exam='+ex},btn:'继续',cls:'btn-primary'},
+    {t:'整套模考',d:'全真题，限时作答 + 自动估分',icon:'target',href:function(){return 'tests.html?tab=mock'},btn:'开始',cls:'btn-accent'},
+    {t:'历年真题',d:'按年份/题型筛选练习',icon:'file',href:function(){return 'tests.html'},btn:'查看',cls:'btn-ghost'}
+  ];
+  document.getElementById('practice').innerHTML = PR.map(function(p){
+    return '<div class="card hover" style="display:flex;flex-direction:column;gap:12px">'+
+      '<span style="width:48px;height:48px;display:grid;place-items:center;background:var(--card);color:var(--ink);border:3px solid var(--ink);box-shadow:3px 3px 0 #000">'+CH.svg(p.icon)+'</span>'+
+      '<div><h4 style="font-weight:800;font-size:1.08rem">'+p.t+'</h4><p style="color:var(--dim);font-size:.88rem;font-weight:600;margin-top:3px">'+p.d+'</p></div>'+
+      '<a class="btn '+p.cls+' btn-sm" style="align-self:flex-start" href="'+p.href()+'">'+p.btn+'</a></div>';
+  }).join('');
+
+  // tools
+  var TL=[
+    {t:'错题本',d:'自动归集做错的题',icon:'file',href:'notebook.html#mistakes'},
+    {t:'生词本',d:'标记的生词集中复习',icon:'star',href:'words.html'},
+    {t:'我的笔记',d:'随手记考点与好句',icon:'edit',href:'notebook.html'},
+    {t:'学习计划',d:'每日任务与进度',icon:'calendar',href:'dashboard.html'},
+    {t:'打卡',d:'连续坚持有奖励',icon:'flame',href:'dashboard.html'},
+    {t:'学习报告',d:'数据看板与趋势',icon:'chart',href:'dashboard.html'}
+  ];
+  document.getElementById('tools').innerHTML = TL.map(function(t){
+    return '<a class="tool" href="'+t.href+'"><span class="tic">'+CH.svg(t.icon)+'</span>'+
+      '<h4>'+t.t+'</h4><p>'+t.d+'</p></a>';
+  }).join('');
+
+  // week check-in (localStorage)
+  var WK_KEY='ch-checkin';
+  var days=['一','二','三','四','五','六','日'];
+  var todayIdx=(new Date().getDay()+6)%7;
+  var checked=JSON.parse(localStorage.getItem(WK_KEY)||'[]');
+  // demo: mark days before today as done
+  if(checked.length===0){ for(var i=0;i<todayIdx;i++) checked.push(i); localStorage.setItem(WK_KEY,JSON.stringify(checked)); }
+  function paintWeek(){
+    document.getElementById('week').innerHTML = days.map(function(d,i){
+      var done=checked.indexOf(i)>=0, today=i===todayIdx;
+      return '<div class="day '+(done?'done ':'')+(today?'today':'')+'"><div class="dn">'+d+'</div>'+
+        '<div class="dot">'+(done?'__CK__':(today?'今':''))+'</div></div>';
+    }).join('').replace(/__CK__/g, CH.svg('check','icon-sm'));
+    document.getElementById('streak').textContent = '连续 '+checked.length+' 天';
+  }
+  paintWeek();
+
+  // today plan (localStorage)
+  var PLAN_KEY='ch-plan-'+new Date().toDateString();
+  var planItems=JSON.parse(localStorage.getItem(PLAN_KEY)||'null')||[
+    {t:'背单词 30 个',done:false},{t:'复习生词 20 个',done:false},
+    {t:'阅读真题 1 篇',done:false},{t:'听力精听 10 分钟',done:false}
+  ];
+  function paintPlan(){
+    document.getElementById('plan').innerHTML = planItems.map(function(p,i){
+      return '<li class="'+(p.done?'done':'')+'" data-i="'+i+'"><span class="ck">'+CH.svg('check','icon-sm')+'</span><span class="tx">'+p.t+'</span></li>';
+    }).join('');
+    var done=planItems.filter(function(p){return p.done}).length;
+    document.getElementById('planCount').textContent = done+'/'+planItems.length;
+    document.querySelectorAll('#plan li').forEach(function(li){
+      li.querySelector('.ck').onclick=function(){ var i=+li.dataset.i; planItems[i].done=!planItems[i].done;
+        localStorage.setItem(PLAN_KEY,JSON.stringify(planItems)); paintPlan(); };
+    });
+  }
+  paintPlan();
+
+  document.getElementById('flameIc').innerHTML = CH.svg('flame');
+  document.getElementById('checkIc').innerHTML = CH.svg('check');
+</script>
+</body>
+</html>

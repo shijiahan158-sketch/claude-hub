@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>词表 · claudehub</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<main class="wrap">
+  <div class="study-top" style="padding-top:24px">
+    <div class="seg">
+      <button onclick="location.href='study.html?exam='+CH.curExam()">🎴 逐词</button>
+      <button class="on">📋 词表</button>
+    </div>
+    <span class="badge blue" id="examTag"></span>
+  </div>
+
+  <div class="word-tools">
+    <label class="search">__SEARCH__<input id="q" placeholder="搜索单词或释义…" autocomplete="off"></label>
+    <span class="badge green" id="stat"></span>
+  </div>
+
+  <div class="words-layout">
+    <aside class="unit-rail" id="rail"><h3>单元</h3></aside>
+    <div>
+      <div class="word-grid" id="grid"></div>
+      <div class="empty" id="empty" style="display:none">
+        <div class="eic">__SEARCHBIG__</div>
+        <h3>没有匹配的单词</h3><p>换个关键词试试</p>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script src="assets/app.js"></script>
+<script>
+  CH.mountChrome('words');
+  CH.mountFooter();
+  var ex=CH.curExam();
+  document.getElementById('examTag').textContent=CH.EXAMS[ex].label;
+  var RKEY='ch-study-'+ex;
+  var results=JSON.parse(localStorage.getItem(RKEY)||'{}');
+  var deck=[], unit='all', kw='';
+
+  function start(){
+    deck=window.DECK||[];
+    buildRail(); render();
+    document.getElementById('q').addEventListener('input',function(e){kw=e.target.value.trim().toLowerCase();render();});
+  }
+  function units(){
+    var u={}; deck.forEach(function(w){u[w.u]=(u[w.u]||0)+1;});
+    return u;
+  }
+  function buildRail(){
+    var u=units(); var rail=document.getElementById('rail');
+    var html='<h3>单元</h3><a data-u="all" class="active"><span>全部</span><span>'+deck.length+'</span></a>';
+    Object.keys(u).forEach(function(k){ html+='<a data-u="'+k+'"><span>'+k+'</span><span>'+u[k]+'</span></a>'; });
+    rail.innerHTML=html;
+    rail.querySelectorAll('a').forEach(function(a){
+      a.onclick=function(){ unit=a.dataset.u; rail.querySelectorAll('a').forEach(function(x){x.classList.remove('active');});
+        a.classList.add('active'); render(); };
+    });
+  }
+  function render(){
+    var list=deck.filter(function(w){
+      var okU = unit==='all'||w.u===unit;
+      var okK = !kw || w.w.toLowerCase().indexOf(kw)>=0 || (w.mn||'').toLowerCase().indexOf(kw)>=0;
+      return okU&&okK;
+    });
+    var grid=document.getElementById('grid');
+    document.getElementById('empty').style.display=list.length?'none':'block';
+    grid.innerHTML=list.map(function(w){
+      var st=results[w.w]; var cls=st==='known'?'known':st==='unknown'?'unknown':'';
+      return '<div class="wcard '+cls+'">'+
+        '<button class="spk" data-w="'+w.w+'" aria-label="发音">'+CH.svg('volume','icon-sm')+'</button>'+
+        '<div class="wt">'+w.w+'</div>'+
+        '<div class="wp">'+(w.ph?('/'+w.ph.replace(/^\/|\/$/g,'')+'/'):'')+'</div>'+
+        '<div class="wm">'+(w.mn||'')+'</div></div>';
+    }).join('');
+    grid.querySelectorAll('.spk').forEach(function(b){ b.onclick=function(){CH.speak(b.dataset.w);}; });
+    var known=Object.keys(results).filter(function(x){return results[x]==='known'}).length;
+    document.getElementById('stat').textContent='共 '+deck.length+' 词 · 认识 '+known;
+  }
+  function noDeck(){
+    document.getElementById('grid').innerHTML='';
+    document.getElementById('empty').style.display='block';
+    document.getElementById('empty').querySelector('h3').textContent=CH.EXAMS[ex].label+' 词库准备中';
+    document.getElementById('empty').querySelector('p').textContent='先试试四级 / 六级词表吧';
+  }
+
+  if(ex==='ielts'){ noDeck(); }
+  else { var s=document.createElement('script'); s.src='data/'+ex+'.js'; s.onload=start; s.onerror=noDeck; document.head.appendChild(s); }
+
+  // inline static icons
+  document.querySelector('.search').insertAdjacentHTML('afterbegin','');
+  document.querySelector('.search').innerHTML = document.querySelector('.search').innerHTML.replace('__SEARCH__', CH.svg('list','icon-sm'));
+  document.getElementById('empty').innerHTML = document.getElementById('empty').innerHTML.replace('__SEARCHBIG__', CH.svg('list'));
+</script>
+</body>
+</html>

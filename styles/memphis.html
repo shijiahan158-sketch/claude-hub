@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>claudehub · 一站搞定四六级 · 雅思</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800;900&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --pink:#FF71CE;
+    --yellow:#FFCE5C;
+    --teal:#86CCCA;
+    --purple:#6A7BB4;
+    --ink:#111111;
+    --cream:#FFFDF7;
+    --white:#FFFFFF;
+    --bd:3.5px;
+    --shadow:7px 7px 0 var(--ink);
+    --shadow-sm:4px 4px 0 var(--ink);
+    --shadow-lg:11px 11px 0 var(--ink);
+    --display:"Poppins","PingFang SC","Microsoft YaHei",sans-serif;
+    --body:"Space Grotesk","PingFang SC","Microsoft YaHei",sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:var(--body);
+    color:var(--ink);
+    line-height:1.55;
+    background-color:var(--cream);
+    background-image:
+      radial-gradient(var(--purple) 1.6px, transparent 1.7px);
+    background-size:30px 30px;
+    background-position:0 0;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+    position:relative;
+  }
+  .wrap{max-width:1180px;margin:0 auto;padding:0 26px;position:relative;}
+
+  /* ---------- generic bits ---------- */
+  .tag{
+    display:inline-flex;align-items:center;gap:8px;
+    font-family:var(--display);font-weight:800;font-size:13px;
+    letter-spacing:.12em;text-transform:uppercase;
+    padding:7px 14px;border:var(--bd) solid var(--ink);
+    background:var(--white);box-shadow:var(--shadow-sm);
+  }
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;
+    font-family:var(--display);font-weight:800;font-size:17px;
+    text-decoration:none;color:var(--ink);cursor:pointer;
+    padding:14px 26px;border:var(--bd) solid var(--ink);
+    background:var(--white);box-shadow:var(--shadow);
+    transition:transform .18s ease, box-shadow .18s ease, background .18s ease;
+  }
+  .btn:hover{transform:translate(-2px,-2px) rotate(-1.5deg);box-shadow:var(--shadow-lg);}
+  .btn:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--ink);}
+  .btn.pink{background:var(--pink);color:var(--white);}
+  .btn.yellow{background:var(--yellow);}
+  .btn.teal{background:var(--teal);}
+  .btn svg{width:20px;height:20px;}
+
+  h1,h2,h3{font-family:var(--display);font-weight:900;line-height:1.02;}
+
+  /* ---------- scattered confetti ---------- */
+  .confetti{position:absolute;z-index:0;pointer-events:none;}
+  @keyframes float1{0%,100%{transform:translateY(0) rotate(0deg);}50%{transform:translateY(-14px) rotate(8deg);}}
+  @keyframes float2{0%,100%{transform:translateY(0) rotate(0deg);}50%{transform:translateY(12px) rotate(-10deg);}}
+  @keyframes spin{from{transform:rotate(0deg);}to{transform:rotate(360deg);}}
+  .f-float1{animation:float1 6s ease-in-out infinite;}
+  .f-float2{animation:float2 7.5s ease-in-out infinite;}
+  .f-spin{animation:spin 16s linear infinite;}
+
+  /* ---------- NAV ---------- */
+  header.nav{position:sticky;top:0;z-index:50;
+    background:var(--cream);border-bottom:var(--bd) solid var(--ink);}
+  .nav-inner{display:flex;align-items:center;gap:22px;height:74px;}
+  .brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--ink);
+    font-family:var(--display);font-weight:900;font-size:23px;letter-spacing:-.02em;}
+  .brand .mark{width:38px;height:38px;border:var(--bd) solid var(--ink);background:var(--pink);
+    display:grid;place-items:center;transform:rotate(-6deg);box-shadow:var(--shadow-sm);}
+  .nav-links{display:flex;gap:6px;margin-left:14px;}
+  .nav-links a{font-family:var(--display);font-weight:700;font-size:15.5px;color:var(--ink);
+    text-decoration:none;padding:8px 13px;border:2.5px solid transparent;transition:.16s;}
+  .nav-links a:hover{border:2.5px solid var(--ink);background:var(--yellow);transform:rotate(-2deg);}
+  .nav-cta{margin-left:auto;}
+  .nav-cta .btn{padding:11px 20px;font-size:15.5px;background:var(--teal);}
+
+  /* ---------- HERO collage ---------- */
+  .hero{position:relative;padding:70px 0 40px;}
+  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:30px;align-items:center;position:relative;z-index:2;}
+  .hero-copy{position:relative;}
+  .hero h1{font-size:clamp(40px,6.4vw,76px);letter-spacing:-.02em;margin:18px 0 0;}
+  .hero h1 .hl{display:inline-block;padding:0 10px;transform:rotate(-1.5deg);}
+  .hero h1 .hl.pink{background:var(--pink);color:var(--white);box-shadow:var(--shadow-sm);}
+  .hero h1 .hl.teal{background:var(--teal);box-shadow:var(--shadow-sm);transform:rotate(2deg);}
+  .hero p.sub{font-size:18.5px;max-width:30em;margin:24px 0 0;font-weight:500;color:#1c1c1c;}
+  .hero-btns{display:flex;flex-wrap:wrap;gap:16px;margin-top:30px;}
+
+  /* mascot stage */
+  .mascot-stage{position:relative;display:grid;place-items:center;min-height:360px;}
+  .mascot-card{position:relative;border:var(--bd) solid var(--ink);background:var(--white);
+    box-shadow:var(--shadow-lg);padding:24px;transform:rotate(3deg);
+    background-image:repeating-linear-gradient(45deg,#fff 0 12px,#FFF6E0 12px 24px);}
+  .mascot-card svg{display:block;width:230px;height:auto;}
+
+  @keyframes idle{0%,100%{transform:rotate(-2deg) translateY(0);}50%{transform:rotate(2deg) translateY(-8px);}}
+  @keyframes blink{0%,92%,100%{transform:scaleY(1);}96%{transform:scaleY(.1);}}
+  @keyframes wave{0%,60%,100%{transform:rotate(0deg);}70%{transform:rotate(-26deg);}80%{transform:rotate(8deg);}90%{transform:rotate(-18deg);}}
+  .m-body{transform-origin:center bottom;animation:idle 4s ease-in-out infinite;}
+  .m-eye{transform-origin:center;animation:blink 4.5s infinite;}
+  .m-arm{transform-origin:18px 92px;animation:wave 3.2s ease-in-out infinite;}
+
+  /* ---------- EXAM cards (fanned) ---------- */
+  .exams{position:relative;padding:36px 0 70px;z-index:2;}
+  .exams-head{display:flex;align-items:flex-end;gap:18px;flex-wrap:wrap;margin-bottom:34px;}
+  .exams-head h2{font-size:clamp(28px,4vw,42px);transform:rotate(-1deg);}
+  .fan{display:flex;justify-content:center;gap:0;flex-wrap:wrap;}
+  .ecard{position:relative;width:320px;border:var(--bd) solid var(--ink);box-shadow:var(--shadow-lg);
+    padding:26px 24px 28px;background:var(--white);transition:transform .2s ease, box-shadow .2s ease;}
+  .ecard:nth-child(1){transform:rotate(-5deg) translateY(14px);margin-right:-26px;z-index:1;background:var(--yellow);}
+  .ecard:nth-child(2){transform:rotate(1.5deg);z-index:3;background:var(--pink);color:var(--white);}
+  .ecard:nth-child(3){transform:rotate(5.5deg) translateY(14px);margin-left:-26px;z-index:2;background:var(--teal);}
+  .ecard:hover{transform:rotate(0deg) translateY(-10px) scale(1.03);z-index:9;box-shadow:14px 14px 0 var(--ink);}
+  .ecard .ec-code{font-family:var(--display);font-weight:900;font-size:30px;letter-spacing:-.01em;}
+  .ecard .ec-name{font-family:var(--display);font-weight:700;font-size:15px;margin-top:2px;opacity:.92;}
+  .ecard .ec-meta{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 14px;}
+  .pill{font-family:var(--display);font-weight:800;font-size:12.5px;padding:5px 11px;
+    border:2.5px solid var(--ink);background:var(--white);color:var(--ink);box-shadow:3px 3px 0 var(--ink);}
+  .ecard .ec-desc{font-weight:600;font-size:15px;line-height:1.5;}
+  .ecard.dark{color:var(--white);}
+
+  /* ---------- FEATURES staggered ---------- */
+  .features{position:relative;padding:30px 0 60px;z-index:2;}
+  .feat-head{text-align:center;margin-bottom:46px;}
+  .feat-head h2{font-size:clamp(28px,4.4vw,46px);display:inline-block;transform:rotate(-1.5deg);}
+  .feat-list{position:relative;display:flex;flex-direction:column;gap:30px;max-width:920px;margin:0 auto;}
+  .fblock{display:flex;align-items:center;gap:24px;width:min(560px,100%);
+    border:var(--bd) solid var(--ink);background:var(--white);box-shadow:var(--shadow);
+    padding:22px 26px;transition:transform .18s ease, box-shadow .18s ease;}
+  .fblock:hover{transform:translateY(-5px) rotate(0deg);box-shadow:var(--shadow-lg);}
+  .fblock:nth-child(odd){align-self:flex-start;transform:rotate(-2.2deg);}
+  .fblock:nth-child(even){align-self:flex-end;transform:rotate(2.2deg);}
+  .fblock:nth-child(1) .ficon{background:var(--pink);}
+  .fblock:nth-child(2) .ficon{background:var(--yellow);}
+  .fblock:nth-child(3) .ficon{background:var(--teal);}
+  .fblock:nth-child(4) .ficon{background:var(--purple);}
+  .fblock:nth-child(5) .ficon{background:var(--yellow);}
+  .fblock:nth-child(6) .ficon{background:var(--pink);}
+  .ficon{flex:none;width:62px;height:62px;border:var(--bd) solid var(--ink);
+    display:grid;place-items:center;box-shadow:var(--shadow-sm);transform:rotate(-4deg);}
+  .ficon svg{width:32px;height:32px;stroke:var(--ink);stroke-width:2.4;fill:none;}
+  .ftext h3{font-size:21px;}
+  .ftext p{font-weight:500;font-size:15px;margin-top:3px;color:#252525;}
+
+  /* ---------- STATS ---------- */
+  .stats{position:relative;z-index:2;padding:20px 0 70px;}
+  .stats-band{border:var(--bd) solid var(--ink);box-shadow:var(--shadow-lg);background:var(--purple);
+    transform:rotate(-1deg);display:grid;grid-template-columns:repeat(4,1fr);}
+  .stat{padding:30px 18px;text-align:center;color:var(--white);border-right:var(--bd) solid var(--ink);}
+  .stat:last-child{border-right:none;}
+  .stat .num{font-family:var(--display);font-weight:900;font-size:46px;line-height:1;}
+  .stat .lbl{font-family:var(--display);font-weight:700;font-size:14.5px;margin-top:8px;letter-spacing:.03em;}
+  .stat:nth-child(1) .num{color:var(--yellow);}
+  .stat:nth-child(2) .num{color:var(--pink);}
+  .stat:nth-child(3) .num{color:var(--teal);}
+  .stat:nth-child(4) .num{color:var(--yellow);}
+
+  /* ---------- CTA ---------- */
+  .cta{position:relative;z-index:2;padding:30px 0 90px;}
+  .cta-box{position:relative;border:var(--bd) solid var(--ink);box-shadow:var(--shadow-lg);
+    background:var(--yellow);padding:56px 30px;text-align:center;transform:rotate(1deg);overflow:hidden;}
+  .cta-box h2{font-size:clamp(30px,5vw,54px);}
+  .cta-box .btn{margin-top:26px;font-size:19px;padding:16px 32px;}
+
+  /* ---------- FOOTER ---------- */
+  footer{border-top:var(--bd) solid var(--ink);background:var(--cream);position:relative;z-index:2;}
+  .foot-inner{display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between;padding:30px 0;}
+  .foot-links{display:flex;gap:18px;flex-wrap:wrap;}
+  .foot-links a{font-family:var(--display);font-weight:700;font-size:14.5px;color:var(--ink);text-decoration:none;}
+  .foot-links a:hover{color:var(--pink);}
+  .foot-copy{font-weight:500;font-size:14px;color:#444;}
+
+  /* ---------- responsive ---------- */
+  @media (max-width:920px){
+    .hero-grid{grid-template-columns:1fr;}
+    .fblock{width:100%;}
+  }
+  @media (max-width:640px){
+    .nav-links{display:none;}
+    .hero{padding:44px 0 20px;}
+    .ecard{width:100%;margin:0 !important;}
+    .ecard:nth-child(1),.ecard:nth-child(2),.ecard:nth-child(3){transform:rotate(0deg);}
+    .fan{gap:22px;}
+    .feat-list{gap:22px;}
+    .fblock,.fblock:nth-child(odd),.fblock:nth-child(even){transform:rotate(0deg);align-self:stretch;}
+    .stats-band{grid-template-columns:repeat(2,1fr);transform:rotate(0deg);}
+    .stat:nth-child(2){border-right:none;}
+    .stat:nth-child(1),.stat:nth-child(2){border-bottom:var(--bd) solid var(--ink);}
+    .mascot-card,.cta-box,.exams-head h2,.feat-head h2{transform:rotate(0deg);}
+    .confetti{display:none;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none !important;}
+    body{animation:none;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="#">
+      <span class="mark">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7l8-4 8 4v10l-8 4-8-4z"/><path d="M12 3v18"/></svg>
+      </span>
+      claudehub
+    </a>
+    <nav class="nav-links">
+      <a href="#">首页</a>
+      <a href="#exams">备考中心</a>
+      <a href="#features">背单词</a>
+      <a href="#features">题库</a>
+      <a href="#features">笔记</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn" href="#cta">开始备考</a>
+    </div>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <!-- scattered confetti -->
+  <svg class="confetti f-spin" style="top:30px;left:4%;" width="64" height="64" viewBox="0 0 64 64"><circle cx="32" cy="32" r="20" fill="none" stroke="#111" stroke-width="4" stroke-dasharray="7 9"/></svg>
+  <svg class="confetti f-float1" style="top:120px;right:6%;" width="70" height="40" viewBox="0 0 70 40"><path d="M3 28 Q15 4 27 28 T51 28 T70 28" fill="none" stroke="#FF71CE" stroke-width="6" stroke-linecap="round"/></svg>
+  <svg class="confetti f-float2" style="bottom:30px;left:46%;" width="46" height="46" viewBox="0 0 46 46"><polygon points="23,4 42,40 4,40" fill="#FFCE5C" stroke="#111" stroke-width="3.5"/></svg>
+  <div class="confetti f-float1" style="top:60px;right:30%;width:26px;height:26px;background:#86CCCA;border:3.5px solid #111;transform:rotate(18deg);"></div>
+
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <span class="tag">考试季 · 冲刺备考</span>
+      <h1>一站搞定<br><span class="hl pink">四六级</span> <span style="font-weight:800;">·</span> <span class="hl teal">雅思</span></h1>
+      <p class="sub">背单词、真题模考、错题本、学习计划与每日打卡，所有备考工具集中在一处。</p>
+      <div class="hero-btns">
+        <a class="btn pink" href="#exams">进入备考中心
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="btn yellow" href="#features">先背几个单词</a>
+      </div>
+    </div>
+
+    <!-- MASCOT -->
+    <div class="mascot-stage">
+      <div class="confetti f-float2" style="top:-6px;left:6%;width:0;height:0;border-left:18px solid transparent;border-right:18px solid transparent;border-bottom:30px solid #6A7BB4;"></div>
+      <div class="mascot-card">
+        <svg viewBox="0 0 220 240" aria-label="吉祥物">
+          <g class="m-body">
+            <!-- legs -->
+            <rect x="78" y="186" width="20" height="34" fill="#6A7BB4" stroke="#111" stroke-width="4"/>
+            <rect x="122" y="186" width="20" height="34" fill="#6A7BB4" stroke="#111" stroke-width="4"/>
+            <!-- body blob -->
+            <rect x="56" y="96" width="108" height="100" rx="20" fill="#FFCE5C" stroke="#111" stroke-width="4.5"/>
+            <!-- belly stripes -->
+            <path d="M70 150 H150 M70 166 H150" stroke="#111" stroke-width="3" stroke-linecap="round" opacity=".4"/>
+            <!-- head -->
+            <circle cx="110" cy="70" r="46" fill="#FF71CE" stroke="#111" stroke-width="4.5"/>
+            <!-- antenna -->
+            <line x1="110" y1="24" x2="110" y2="6" stroke="#111" stroke-width="4"/>
+            <circle cx="110" cy="5" r="7" fill="#86CCCA" stroke="#111" stroke-width="3.5"/>
+            <!-- cheeks -->
+            <circle cx="86" cy="80" r="7" fill="#FFCE5C" stroke="#111" stroke-width="2.5"/>
+            <circle cx="134" cy="80" r="7" fill="#FFCE5C" stroke="#111" stroke-width="2.5"/>
+            <!-- eyes -->
+            <g class="m-eye">
+              <circle cx="94" cy="64" r="9" fill="#fff" stroke="#111" stroke-width="3.5"/>
+              <circle cx="94" cy="64" r="3.5" fill="#111"/>
+              <circle cx="126" cy="64" r="9" fill="#fff" stroke="#111" stroke-width="3.5"/>
+              <circle cx="126" cy="64" r="3.5" fill="#111"/>
+            </g>
+            <!-- smile -->
+            <path d="M96 86 Q110 98 124 86" fill="none" stroke="#111" stroke-width="3.5" stroke-linecap="round"/>
+            <!-- static arm -->
+            <rect x="150" y="118" width="34" height="16" rx="8" fill="#86CCCA" stroke="#111" stroke-width="4"/>
+            <!-- waving arm -->
+            <g class="m-arm">
+              <rect x="10" y="84" width="34" height="16" rx="8" fill="#86CCCA" stroke="#111" stroke-width="4"/>
+              <circle cx="14" cy="92" r="9" fill="#FF71CE" stroke="#111" stroke-width="3.5"/>
+            </g>
+          </g>
+        </svg>
+      </div>
+      <div class="confetti f-float1" style="bottom:-4px;right:2%;width:34px;height:34px;border-radius:50%;background:#FF71CE;border:3.5px solid #111;"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EXAM CARDS ============ -->
+<section class="exams" id="exams">
+  <svg class="confetti f-float2" style="top:0;right:8%;" width="58" height="58" viewBox="0 0 58 58"><path d="M6 6 L52 52 M52 6 L6 52" stroke="#6A7BB4" stroke-width="6" stroke-linecap="round"/></svg>
+  <div class="wrap">
+    <div class="exams-head">
+      <span class="tag">备考中心</span>
+      <h2>选一场考试，<br>开始你的冲刺。</h2>
+    </div>
+    <div class="fan">
+      <article class="ecard">
+        <div class="ec-code">CET-4</div>
+        <div class="ec-name">英语四级</div>
+        <div class="ec-meta">
+          <span class="pill">还剩 2 天</span>
+        </div>
+        <p class="ec-desc">高频核心词 + 四项专练，稳扎稳打过线。</p>
+      </article>
+      <article class="ecard dark">
+        <div class="ec-code">CET-6</div>
+        <div class="ec-name">英语六级</div>
+        <div class="ec-meta">
+          <span class="pill">还剩 2 天</span>
+        </div>
+        <p class="ec-desc">进阶词汇 + 长难句突破，向高分冲刺。</p>
+      </article>
+      <article class="ecard">
+        <div class="ec-code">IELTS</div>
+        <div class="ec-name">雅思</div>
+        <div class="ec-meta">
+          <span class="pill">报名中</span>
+        </div>
+        <p class="ec-desc">学术词汇 + 四项分技能，听说读写全覆盖。</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FEATURES ============ -->
+<section class="features" id="features">
+  <svg class="confetti f-spin" style="top:40px;left:5%;" width="50" height="50" viewBox="0 0 50 50"><polygon points="25,3 31,19 47,19 34,29 39,46 25,36 11,46 16,29 3,19 19,19" fill="#86CCCA" stroke="#111" stroke-width="3"/></svg>
+  <div class="confetti f-float1" style="top:200px;right:4%;width:28px;height:28px;background:#FFCE5C;border:3.5px solid #111;transform:rotate(20deg);"></div>
+  <div class="wrap">
+    <div class="feat-head">
+      <span class="tag">学习工具箱</span>
+      <h2>六件趁手的<br>备考利器</h2>
+    </div>
+    <div class="feat-list">
+      <div class="fblock">
+        <div class="ficon"><svg viewBox="0 0 24 24"><path d="M4 5h11a3 3 0 013 3v11H7a3 3 0 01-3-3z"/><path d="M18 8v11"/><path d="M8 9h6M8 13h6"/></svg></div>
+        <div class="ftext"><h3>智能背单词</h3><p>艾宾浩斯记忆曲线，每天只背该背的词。</p></div>
+      </div>
+      <div class="fblock">
+        <div class="ficon"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-3-6 3z"/><path d="M9 8h6M9 12h4"/></svg></div>
+        <div class="ftext"><h3>真题与模考</h3><p>历年真题随到随练，全真模考还原考场。</p></div>
+      </div>
+      <div class="fblock">
+        <div class="ficon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-5"/></svg></div>
+        <div class="ftext"><h3>错题本</h3><p>错题自动归集，反复重做直到吃透。</p></div>
+      </div>
+      <div class="fblock">
+        <div class="ficon"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M4 9h16M8 3v4M16 3v4M9 14h6"/></svg></div>
+        <div class="ftext"><h3>学习计划</h3><p>按考试倒计时排期，每日任务清晰可见。</p></div>
+      </div>
+      <div class="fblock">
+        <div class="ficon"><svg viewBox="0 0 24 24"><path d="M12 3l2.5 6.5L21 11l-6.5 2.5L12 20l-2.5-6.5L3 11l6.5-1.5z"/></svg></div>
+        <div class="ftext"><h3>打卡坚持</h3><p>连续打卡点亮日历，把习惯坚持到底。</p></div>
+      </div>
+      <div class="fblock">
+        <div class="ficon"><svg viewBox="0 0 24 24"><path d="M5 4h11l3 3v13H5z"/><path d="M9 9h6M9 13h6M9 17h3"/></svg></div>
+        <div class="ftext"><h3>我的笔记</h3><p>随手记录知识点，随时回看与整理。</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STATS ============ -->
+<section class="stats">
+  <div class="wrap">
+    <div class="stats-band">
+      <div class="stat"><div class="num">3</div><div class="lbl">考试覆盖</div></div>
+      <div class="stat"><div class="num">5</div><div class="lbl">题型专练</div></div>
+      <div class="stat"><div class="num">6</div><div class="lbl">学习工具</div></div>
+      <div class="stat"><div class="num">免费</div><div class="lbl">免费使用</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA ============ -->
+<section class="cta" id="cta">
+  <div class="wrap">
+    <div class="cta-box">
+      <svg class="confetti f-float1" style="top:18px;left:8%;" width="50" height="34" viewBox="0 0 50 34"><path d="M3 24 Q12 4 21 24 T39 24" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round"/></svg>
+      <div class="confetti f-float2" style="bottom:18px;right:10%;width:0;height:0;border-left:16px solid transparent;border-right:16px solid transparent;border-bottom:28px solid #FF71CE;"></div>
+      <span class="tag">START NOW</span>
+      <h2>准备好开始了吗？</h2>
+      <a class="btn pink" href="#">立即开始备考
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap foot-inner">
+    <a class="brand" href="#" style="font-size:20px;">
+      <span class="mark" style="width:32px;height:32px;">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7l8-4 8 4v10l-8 4-8-4z"/><path d="M12 3v18"/></svg>
+      </span>
+      claudehub
+    </a>
+    <nav class="foot-links">
+      <a href="#">首页</a>
+      <a href="#exams">备考中心</a>
+      <a href="#features">背单词</a>
+      <a href="#features">题库</a>
+      <a href="#features">笔记</a>
+    </nav>
+    <div class="foot-copy">© 2026 claudehub · 一站搞定四六级 · 雅思</div>
+  </div>
+</footer>
+
+</body>
+</html>

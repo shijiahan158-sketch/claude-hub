@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>claudehub · 四六级 / 雅思一站式备考</title>
+<meta name="description" content="四级、六级、雅思一站搞定：背单词、真题模考、错题本、学习计划与打卡。">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap">
+    <span class="eyebrow" id="ey"></span>
+    <h1>一站搞定<br><span class="hl">四六级 · 雅思</span></h1>
+    <p class="lead">背单词、真题模考、错题本、学习计划与每日打卡——所有备考工具集中在一处，按你的考试和题型智能组织。</p>
+    <div class="hero-cta">
+      <a class="btn btn-primary btn-lg" href="dashboard.html?exam=cet6">进入备考中心</a>
+      <a class="btn btn-ghost btn-lg" href="study.html?exam=cet6">先背几个单词</a>
+    </div>
+    <div class="hero-stats">
+      <div class="s"><b>3</b><span>考试覆盖</span></div>
+      <div class="s"><b>5</b><span>题型专练</span></div>
+      <div class="s"><b>6</b><span>学习工具</span></div>
+      <div class="s"><b>∞</b><span>免费使用</span></div>
+    </div>
+  </div>
+  <div class="hero-mascot" aria-hidden="true">
+    <svg viewBox="0 0 260 300" role="img" aria-label="claudehub 吉祥物">
+      <g transform="translate(8,8)" fill="#000"><rect x="60" y="40" width="140" height="150" rx="20"/></g>
+      <rect x="60" y="40" width="140" height="150" rx="20" fill="#7C3AED" stroke="#000" stroke-width="6"/>
+      <path d="M70 50 L60 14 L104 44 Z" fill="#FFC700" stroke="#000" stroke-width="6" stroke-linejoin="round"/>
+      <path d="M190 50 L200 14 L156 44 Z" fill="#FFC700" stroke="#000" stroke-width="6" stroke-linejoin="round"/>
+      <circle cx="90" cy="135" r="12" fill="#FF4D8D"/>
+      <circle cx="170" cy="135" r="12" fill="#FF4D8D"/>
+      <g>
+        <ellipse class="m-eye" cx="105" cy="105" rx="14" ry="16" fill="#000"/>
+        <ellipse class="m-eye" cx="155" cy="105" rx="14" ry="16" fill="#000"/>
+        <circle cx="110" cy="99" r="4" fill="#fff"/>
+        <circle cx="160" cy="99" r="4" fill="#fff"/>
+      </g>
+      <path d="M124 122 h12 l-6 7 z" fill="#000"/>
+      <path d="M112 132 q18 18 36 0" fill="none" stroke="#000" stroke-width="5" stroke-linecap="round"/>
+      <g class="m-arm">
+        <rect x="22" y="120" width="48" height="22" rx="11" fill="#00C2FF" stroke="#000" stroke-width="6"/>
+        <circle cx="26" cy="131" r="15" fill="#39FF14" stroke="#000" stroke-width="6"/>
+      </g>
+      <rect x="190" y="120" width="46" height="22" rx="11" fill="#00C2FF" stroke="#000" stroke-width="6"/>
+      <g transform="rotate(-18 235 110)">
+        <rect x="226" y="40" width="20" height="78" fill="#FFC700" stroke="#000" stroke-width="5"/>
+        <path d="M226 40 h20 l-10 -20 z" fill="#FF4D8D" stroke="#000" stroke-width="5" stroke-linejoin="round"/>
+        <rect x="226" y="110" width="20" height="14" fill="#FF4D8D" stroke="#000" stroke-width="5"/>
+      </g>
+      <ellipse cx="100" cy="196" rx="22" ry="14" fill="#000"/>
+      <ellipse cx="160" cy="196" rx="22" ry="14" fill="#000"/>
+      <g class="m-spark" fill="#FFC700" stroke="#000" stroke-width="2.5"><path d="M30 60 l5 12 12 5 -12 5 -5 12 -5 -12 -12 -5 12 -5 z"/></g>
+      <g class="m-spark" fill="#39FF14" stroke="#000" stroke-width="2" style="animation-delay:.8s"><path d="M222 175 l4 9 9 4 -9 4 -4 9 -4 -9 -9 -4 9 -4 z"/></g>
+    </svg>
+  </div>
+</section>
+
+<!-- EXAM SELECTOR -->
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <div><h2>选择你的考试</h2><p>选定后所有内容、倒计时、词库都会跟着切换</p></div>
+    </div>
+    <div class="grid g-3" id="examCards"></div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="section" style="background:var(--muted)">
+  <div class="wrap">
+    <div class="section-head">
+      <div><h2>一个平台，全部搞定</h2><p>从记忆到实战，覆盖备考全流程</p></div>
+    </div>
+    <div class="grid g-3" id="featGrid"></div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section">
+  <div class="wrap">
+    <div class="section-head"><div><h2>怎么用</h2><p>三步进入状态</p></div></div>
+    <div class="grid g-3" id="steps"></div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="section">
+  <div class="wrap">
+    <div class="card" style="text-align:center;padding:48px 22px;background:linear-gradient(135deg,color-mix(in srgb,var(--primary) 10%,var(--card)),color-mix(in srgb,var(--accent) 8%,var(--card)))">
+      <h2 style="font-size:1.7rem;font-weight:800">准备好开始了吗？</h2>
+      <p style="color:var(--dim);margin:10px 0 22px">设定考试日期，让倒计时和每日计划督促你坚持。</p>
+      <a class="btn btn-primary btn-lg" href="dashboard.html?exam=cet6">立即开始备考</a>
+    </div>
+  </div>
+</section>
+
+<script src="assets/app.js"></script>
+<script>
+  CH.mountChrome('home');
+  CH.mountFooter();
+  var ex = CH.curExam();
+  document.getElementById('ey').innerHTML = CH.svg('spark','icon-sm') + ' CET-4 · CET-6 · IELTS';
+
+  // exam cards
+  var EC = [
+    { id:'cet4', icon:'book',  desc:'高频核心词 + 听力阅读写作翻译专练，稳过425。', color:'#2563eb' },
+    { id:'cet6', icon:'trophy',desc:'进阶词汇 + 长难句与翻译突破，冲刺高分。', color:'#0e7490' },
+    { id:'ielts',icon:'globe', desc:'学术词汇 + 四项分技能训练，目标7分。', color:'#059669' }
+  ];
+  document.getElementById('examCards').innerHTML = EC.map(function(e){
+    var m = CH.EXAMS[e.id]; var d = CH.daysTo(m.date);
+    return '<a class="exam-card hover" href="dashboard.html?exam='+e.id+'">'+
+      '<span class="tag badge blue">'+(d>0?('还剩 '+d+' 天'):'报名中')+'</span>'+
+      '<span class="ec-ic">'+CH.svg(e.icon)+'</span>'+
+      '<h3>'+m.label+'</h3><p>'+e.desc+'</p>'+
+      '<span class="go">进入备考 '+CH.svg('arrowR','icon-sm')+'</span></a>';
+  }).join('');
+
+  // features
+  var FT = [
+    {icon:'book',  t:'智能背单词',  d:'逐词卡 + 词表两种模式，认识/不认识自动记录，重点复习生词。'},
+    {icon:'target',t:'真题与模考',  d:'按题型专练，整套模考估分，定位薄弱环节。'},
+    {icon:'file',  t:'错题本',      d:'做错的题自动归集，按知识点回顾，告别重复犯错。'},
+    {icon:'calendar',t:'学习计划',  d:'设定考试日期，自动生成每日任务，进度可视化。'},
+    {icon:'flame', t:'打卡坚持',    d:'连续打卡日历 + 学习时长统计，养成习惯。'},
+    {icon:'edit',  t:'我的笔记',    d:'随手记录考点、好句与心得，云端化前先本地保存。'}
+  ];
+  document.getElementById('featGrid').innerHTML = FT.map(function(f){
+    return '<div class="card hover"><div class="feat"><span class="fic">'+CH.svg(f.icon)+'</span>'+
+      '<div><h4>'+f.t+'</h4><p>'+f.d+'</p></div></div></div>';
+  }).join('');
+
+  // steps
+  var ST = [
+    {n:'1',t:'选考试 + 定日期',d:'选择四级/六级/雅思，设定考试时间，开启倒计时。'},
+    {n:'2',t:'每天背词 + 刷题',d:'按计划完成单词与题型练习，系统记录你的薄弱点。'},
+    {n:'3',t:'复盘 + 冲刺',d:'用错题本和报告查漏补缺，临考全真模考估分。'}
+  ];
+  document.getElementById('steps').innerHTML = ST.map(function(s){
+    return '<div class="card"><span class="ec-ic" style="background:var(--primary);width:42px;height:42px;font-weight:800;font-size:1.1rem">'+s.n+'</span>'+
+      '<h4 style="font-weight:700;font-size:1.08rem;margin-top:4px">'+s.t+'</h4>'+
+      '<p style="color:var(--dim);font-size:.92rem;margin-top:6px">'+s.d+'</p></div>';
+  }).join('');
+</script>
+</body>
+</html>

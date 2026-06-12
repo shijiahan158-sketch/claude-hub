@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>题库模考 · claudehub</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<main class="wrap" style="padding:26px 22px 40px">
+  <div class="section-head">
+    <div><h2>题库 · 模考</h2><p id="examTag"></p></div>
+    <a class="btn btn-accent" href="#" id="mockBtn">__TARGET__ 整套模考</a>
+  </div>
+
+  <div class="seg" id="tabs" style="margin-bottom:22px;flex-wrap:wrap"></div>
+
+  <div id="panel"></div>
+</main>
+
+<script src="assets/app.js"></script>
+<script>
+  CH.mountChrome('tests');
+  CH.mountFooter();
+  var ex=CH.curExam();
+  document.getElementById('examTag').textContent=CH.EXAMS[ex].label+' · 按题型专练，或整套模考估分';
+  document.getElementById('mockBtn').innerHTML = CH.svg('target','icon-sm')+' 整套模考';
+  document.getElementById('mockBtn').onclick=function(e){e.preventDefault();openTab('mock');};
+
+  var TABS=[
+    {id:'vocab',t:'词汇',icon:'book'},
+    {id:'listening',t:'听力',icon:'head'},
+    {id:'reading',t:'阅读',icon:'file'},
+    {id:'writing',t:'写作',icon:'pen'},
+    {id:'translation',t:'翻译',icon:'globe'},
+    {id:'mock',t:'整套模考',icon:'target'}
+  ];
+  var papers={
+    reading:[['2025.12 阅读真题','仔细阅读 + 信息匹配 · 40 分钟'],['2025.06 阅读真题','3 篇 · 35 分钟'],['2024.12 阅读真题','3 篇 · 35 分钟']],
+    listening:[['2025.12 听力真题','短篇新闻 + 长对话 · 25 分钟'],['2025.06 听力真题','含原文与音频']],
+    writing:[['图表作文专练','30 分钟 · 范文 + 批改要点'],['议论文模板','常用句式与结构']],
+    translation:[['段落翻译·传统文化','汉译英 · 15 分钟'],['段落翻译·社会经济','汉译英 · 15 分钟']],
+    vocab:[['高频词测验','50 题 · 自测掌握度'],['易混词辨析','常考陷阱词']],
+    mock:[['全真模考 (一)','听力+阅读+写作+翻译 · 130 分钟 · 自动估分'],['全真模考 (二)','限时整套 · 估分报告']]
+  };
+
+  function paintTabs(active){
+    document.getElementById('tabs').innerHTML=TABS.map(function(t){
+      return '<button class="'+(t.id===active?'on':'')+'" data-id="'+t.id+'">'+t.t+'</button>';
+    }).join('');
+    document.querySelectorAll('#tabs button').forEach(function(b){ b.onclick=function(){openTab(b.dataset.id);}; });
+  }
+  function openTab(id){
+    paintTabs(id);
+    history.replaceState(null,'','tests.html?tab='+id);
+    var rows=papers[id]||[];
+    var panel=document.getElementById('panel');
+    if(!rows.length){ panel.innerHTML=emptyHtml(); return; }
+    panel.innerHTML='<div class="grid" style="gap:12px">'+rows.map(function(r,i){
+      return '<div class="test-row"><span class="tn">'+(i+1)+'</span>'+
+        '<div><h4>'+r[0]+'</h4><div class="ts">'+r[1]+'</div></div>'+
+        '<div class="right"><span class="badge">未开始</span>'+
+        '<button class="btn btn-primary btn-sm" onclick="alert(\'题目内容接入真题库后开放，敬请期待\')">开始</button></div></div>';
+    }).join('')+'</div>'+
+    '<div class="card" style="margin-top:18px;display:flex;gap:14px;align-items:center;background:var(--muted)">'+
+      CH.svg('spark')+'<p style="color:var(--dim);font-size:.9rem">真题与题目内容为占位，接入题库后此处即可作答、记录错题并自动估分。</p></div>';
+  }
+  function emptyHtml(){
+    return '<div class="empty"><div class="eic">'+CH.svg('file')+'</div><h3>该题型内容准备中</h3><p>接入真题库后开放</p></div>';
+  }
+
+  openTab(CH.qs('tab')||'reading');
+</script>
+</body>
+</html>

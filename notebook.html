@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>笔记本 · claudehub</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<main class="wrap" style="padding:26px 22px 40px">
+  <div class="section-head">
+    <div><h2>笔记本</h2><p>随手记考点、好句与心得，本地自动保存</p></div>
+  </div>
+
+  <div class="seg" id="tabs" style="margin-bottom:20px">
+    <button class="on" data-id="notes">我的笔记</button>
+    <button data-id="mistakes">错题本</button>
+  </div>
+
+  <!-- notes -->
+  <section id="notesPane">
+    <div class="grid g-2" style="align-items:start">
+      <div>
+        <textarea class="note-editor" id="editor" placeholder="在这里写点什么…&#10;例：be supposed to 表示“理应/被期望”，常用于口语。"></textarea>
+        <div style="display:flex;gap:10px;margin-top:12px">
+          <button class="btn btn-primary" id="saveBtn">__SAVE__ 保存笔记</button>
+          <span class="badge green" id="savedHint" style="display:none">已保存</span>
+        </div>
+      </div>
+      <div>
+        <div class="section-head" style="margin-bottom:12px"><div><h3 style="font-weight:800;font-size:1.1rem">历史笔记</h3></div>
+          <span class="badge" id="noteCount"></span></div>
+        <div id="noteList"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- mistakes -->
+  <section id="mistakesPane" style="display:none">
+    <div class="empty">
+      <div class="eic">__FILE__</div>
+      <h3>错题本暂时是空的</h3>
+      <p>在题库模考里做错的题会自动归集到这里，按知识点回顾。</p>
+      <a class="btn btn-primary" style="margin-top:16px" href="tests.html">去刷题</a>
+    </div>
+  </section>
+</main>
+
+<script src="assets/app.js"></script>
+<script>
+  CH.mountChrome('notebook');
+  CH.mountFooter();
+  var NKEY='ch-notes';
+  var notes=JSON.parse(localStorage.getItem(NKEY)||'[]');
+
+  function fmt(ts){ var d=new Date(ts); return (d.getMonth()+1)+'月'+d.getDate()+'日 '+
+    String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0'); }
+  function paint(){
+    document.getElementById('noteCount').textContent=notes.length+' 条';
+    if(!notes.length){ document.getElementById('noteList').innerHTML=
+      '<div class="empty" style="padding:30px"><div class="eic">'+CH.svg('edit')+'</div><h3>还没有笔记</h3><p>左边写下第一条吧</p></div>'; return; }
+    document.getElementById('noteList').innerHTML=notes.map(function(n,i){
+      return '<div class="note-item"><div class="nh"><span>'+fmt(n.ts)+'</span>'+
+        '<button class="icon-btn" style="width:28px;height:28px" data-i="'+i+'" aria-label="删除">'+CH.svg('x','icon-sm')+'</button></div>'+
+        '<div>'+n.text.replace(/</g,'&lt;').replace(/\n/g,'<br>')+'</div></div>';
+    }).join('');
+    document.querySelectorAll('#noteList [data-i]').forEach(function(b){
+      b.onclick=function(){ notes.splice(+b.dataset.i,1); save(); paint(); };
+    });
+  }
+  function save(){ localStorage.setItem(NKEY,JSON.stringify(notes)); }
+
+  document.getElementById('saveBtn').onclick=function(){
+    var t=document.getElementById('editor').value.trim(); if(!t) return;
+    notes.unshift({text:t,ts:Date.now()}); save();
+    document.getElementById('editor').value='';
+    var h=document.getElementById('savedHint'); h.style.display='inline-flex';
+    setTimeout(function(){h.style.display='none';},1600);
+    paint();
+  };
+  document.getElementById('saveBtn').innerHTML=CH.svg('check','icon-sm')+' 保存笔记';
+  paint();
+
+  // tabs
+  document.querySelectorAll('#tabs button').forEach(function(b){
+    b.onclick=function(){
+      document.querySelectorAll('#tabs button').forEach(function(x){x.classList.remove('on');});
+      b.classList.add('on');
+      var m=b.dataset.id==='mistakes';
+      document.getElementById('mistakesPane').style.display=m?'block':'none';
+      document.getElementById('notesPane').style.display=m?'none':'block';
+    };
+  });
+  if(location.hash==='#mistakes'){ document.querySelector('[data-id=mistakes]').click(); }
+
+  // static icons
+  document.getElementById('mistakesPane').innerHTML=document.getElementById('mistakesPane').innerHTML.replace('__FILE__',CH.svg('file'));
+</script>
+</body>
+</html>

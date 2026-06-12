@@ -1,0 +1,6 @@
+# OS / 工具
+.DS_Store
+Thumbs.db
+.claude/
+node_modules/
+*.log

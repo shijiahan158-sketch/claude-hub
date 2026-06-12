@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>claude-hub · 风格样张对比</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Plus Jakarta Sans","PingFang SC","Microsoft YaHei",sans-serif;background:#0e1320;color:#e8eefb;line-height:1.5}
+  header{text-align:center;padding:40px 20px 6px}
+  header h1{font-size:1.9rem;font-weight:800;letter-spacing:-.02em}
+  header p{color:#8a9bbb;margin-top:8px}
+  .grp{max-width:1280px;margin:30px auto 0;padding:0 24px;font-size:1.15rem;font-weight:800;color:#cdd6ea}
+  .grp small{font-weight:600;color:#8a9bbb;font-size:.85rem;margin-left:8px}
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;max-width:1280px;margin:0 auto;padding:18px 24px 10px}
+  @media(max-width:880px){.grid{grid-template-columns:1fr}}
+  .card{background:#141d30;border:1px solid #26324b;border-radius:18px;overflow:hidden;box-shadow:0 12px 40px rgba(0,0,0,.4);transition:.2s}
+  .card:hover{transform:translateY(-4px);border-color:#3b82f6}
+  .card .head{display:flex;align-items:center;justify-content:space-between;padding:16px 18px;gap:10px;flex-wrap:wrap}
+  .card .head h2{font-size:1.12rem;font-weight:800}
+  .card .head .tag{font-size:.76rem;color:#8a9bbb;background:#1a2438;padding:4px 10px;border-radius:999px}
+  .card .head a{font-size:.85rem;font-weight:700;color:#fff;background:#2563eb;padding:8px 16px;border-radius:999px;text-decoration:none;white-space:nowrap}
+  .card .head a:hover{background:#1d4ed8}
+  .desc{padding:0 18px 14px;color:#a6b0c8;font-size:.88rem}
+  .frame{position:relative;height:420px;border-top:1px solid #26324b;background:#fff;overflow:hidden}
+  .frame iframe{position:absolute;top:0;left:0;width:166.67%;height:166.67%;border:0;transform:scale(.6);transform-origin:top left}
+  footer{text-align:center;color:#64748b;padding:24px 20px 50px;font-size:.85rem}
+</style>
+</head>
+<body>
+<header>
+  <h1>风格样张对比</h1>
+  <p>同样的内容，不同的视觉语言与布局 — 每个都带会动的小吉祥物。挑一个，我就按它整站重做。</p>
+</header>
+
+<h2 class="grp">🆕 最新一批 · 个性 + 质感<small>布局也各不相同</small></h2>
+<div class="grid" id="grid-new"></div>
+
+<h2 class="grp">⭐ 你保留的 5 个</h2>
+<div class="grid" id="grid-keep"></div>
+
+<footer>提示：缩略图是实时页面（已缩放）。点「全屏查看」体验完整动画与吉祥物。共 9 个方案。</footer>
+
+<script>
+  var NEW=[
+    {f:'deco.html',     n:'⑬ Art Deco 奢华', tag:'典雅·金绿·对称', d:'翡翠金几何 + 扇形日芒纹 + 对称镜框布局，复古奢华。金线孔雀吉祥物。'},
+    {f:'scrapbook.html',n:'⑭ 剪纸手账拼贴', tag:'温暖·手作·治愈', d:'撕纸边 + 胶带 + 便利贴 + 手写涂鸦，手账拼贴布局。涂鸦猫星吉祥物。'},
+    {f:'zine.html',     n:'⑮ 90s Zine 朋克', tag:'生猛·复印·态度', d:'复印质感 + 勒索信混排 + 黑胶带剪贴，高对比单点色。朋克剪贴吉祥物。'},
+    {f:'comic.html',    n:'⑯ 漫画分格',     tag:'二次元·动感·可爱', d:'漫画分镜格 + 网点 + 对话气泡 + 速度线，分格布局。Q 版猫耳吉祥物（C 位）。'}
+  ];
+  var KEEP=[
+    {f:'editorial.html',n:'③ 杂志编辑',  tag:'文艺·权威', d:'黑白高对比 + 编辑红，衬线大标题、首字下沉、不对称排版。线描小狐狸。'},
+    {f:'brutalism.html',n:'④ 霸总炫彩',  tag:'热烈·年轻', d:'粗黑边框 + 硬阴影 + 高饱和色块 + 超大字。贴纸风铅笔猫吉祥物。'},
+    {f:'retro.html',    n:'⑧ 复古胶片',  tag:'温暖·怀旧', d:'70 年代奶油暖色 + 颗粒感 + 太阳光芒条纹，groovy。复古小太阳。'},
+    {f:'memphis.html',  n:'⑩ 孟菲斯拼贴', tag:'活泼·波普·艺术', d:'旋转重叠卡片 + 几何碎片散落，80 年代波普。几何鬼马吉祥物。'},
+    {f:'scandi.html',   n:'⑪ 北欧分屏',  tag:'安静·暖纸·高级', d:'左半屏固定 + 右半屏滚动的分屏布局，暖纸气质。线描小狐。'}
+  ];
+  function fill(id,arr){
+    document.getElementById(id).innerHTML=arr.map(function(s){
+      return '<div class="card"><div class="head"><h2>'+s.n+'</h2>'+
+        '<span class="tag">'+s.tag+'</span>'+
+        '<a href="'+s.f+'" target="_blank">全屏查看 ↗</a></div>'+
+        '<div class="desc">'+s.d+'</div>'+
+        '<div class="frame"><iframe src="'+s.f+'" loading="lazy" title="'+s.n+'"></iframe></div></div>';
+    }).join('');
+  }
+  fill('grid-new',NEW); fill('grid-keep',KEEP);
+</script>
+</body>
+</html>

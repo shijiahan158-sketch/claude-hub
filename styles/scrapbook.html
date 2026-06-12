@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>claudehub · 四六级 & 雅思备考</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Gochi+Hand&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --paper:#FBF8F1;
+    --kraft:#EFE7D6;
+    --ink:#2E2A24;
+    --ink-soft:#5b5345;
+    --accent:#C8443B;
+    --teal:#2f8f86;
+    --note-yellow:#FCE5A0;
+    --note-mint:#CDEAC0;
+    --note-pink:#F6C9CE;
+    --note-blue:#BFD8EE;
+    --tape:rgba(245,232,180,.55);
+    --tape-grey:rgba(220,214,200,.5);
+    --shadow:0 10px 22px rgba(60,48,30,.18), 0 2px 5px rgba(60,48,30,.12);
+    --shadow-lift:0 18px 34px rgba(60,48,30,.24), 0 4px 8px rgba(60,48,30,.14);
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:"DM Sans","PingFang SC","Microsoft YaHei",sans-serif;
+    color:var(--ink);
+    background-color:var(--kraft);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+
+  /* corkboard + paper grain texture */
+  body::before{
+    content:"";
+    position:fixed;inset:0;z-index:-2;
+    background:
+      radial-gradient(circle at 20% 30%, rgba(255,255,255,.25), transparent 40%),
+      radial-gradient(circle at 80% 70%, rgba(150,120,80,.12), transparent 45%),
+      var(--kraft);
+  }
+  body::after{
+    content:"";
+    position:fixed;inset:0;z-index:-1;pointer-events:none;
+    opacity:.5;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E");
+  }
+
+  .wrap{max-width:1180px;margin:0 auto;padding:0 22px;}
+
+  a{color:inherit;text-decoration:none;}
+  .hand{font-family:"Caveat","PingFang SC",cursive;}
+  .marker{font-family:"Gochi Hand","PingFang SC",cursive;}
+
+  /* paper piece base */
+  .paper{
+    background:var(--paper);
+    border-radius:3px;
+    box-shadow:var(--shadow);
+    position:relative;
+    transition:transform .2s ease, box-shadow .2s ease;
+  }
+  /* torn / deckle bottom edge */
+  .torn{
+    -webkit-mask:radial-gradient(8px at 8px 8px, transparent 96%, #000) -8px -8px / 22px 100% repeat-y,
+                 linear-gradient(#000 0 0) 14px 0 / calc(100% - 14px) 100% no-repeat;
+            mask:radial-gradient(8px at 8px 8px, transparent 96%, #000) -8px -8px / 22px 100% repeat-y,
+                 linear-gradient(#000 0 0) 14px 0 / calc(100% - 14px) 100% no-repeat;
+  }
+
+  /* washi tape strip */
+  .tape{
+    position:absolute;
+    width:108px;height:30px;
+    background:var(--tape);
+    box-shadow:0 1px 2px rgba(0,0,0,.08);
+    z-index:5;
+    border-left:1px dashed rgba(0,0,0,.06);
+    border-right:1px dashed rgba(0,0,0,.06);
+  }
+  .tape::after{
+    content:"";position:absolute;inset:0;
+    background:repeating-linear-gradient(45deg, rgba(255,255,255,.18) 0 6px, transparent 6px 12px);
+  }
+  .tape.t-pink{background:rgba(246,201,206,.6);}
+  .tape.t-mint{background:rgba(205,234,192,.6);}
+  .tape.t-blue{background:rgba(191,216,238,.6);}
+  .tape.t-grey{background:var(--tape-grey);}
+
+  /* pin */
+  .pin{
+    position:absolute;width:18px;height:18px;border-radius:50%;
+    background:radial-gradient(circle at 35% 30%, #ff9a8f, var(--accent) 60%, #8c2c25);
+    box-shadow:0 3px 5px rgba(0,0,0,.3);
+    z-index:6;
+  }
+  .pin::after{content:"";position:absolute;top:5px;left:5px;width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,.7);}
+
+  /* ============ TOP NAV (on a kraft strip) ============ */
+  header{
+    position:sticky;top:0;z-index:40;
+    background:rgba(239,231,214,.86);
+    backdrop-filter:blur(6px);
+    border-bottom:2px dashed rgba(120,100,70,.3);
+  }
+  .nav{display:flex;align-items:center;gap:18px;padding:12px 0;}
+  .brand{
+    display:inline-flex;align-items:center;gap:8px;
+    background:var(--ink);color:var(--paper);
+    padding:6px 14px;border-radius:4px;
+    transform:rotate(-2deg);
+    box-shadow:var(--shadow);
+    font-weight:700;letter-spacing:.4px;
+  }
+  .brand svg{display:block;}
+  nav.links{display:flex;gap:4px;margin-left:8px;flex-wrap:wrap;}
+  nav.links a{
+    padding:6px 12px;border-radius:20px;font-weight:500;font-size:.96rem;color:var(--ink-soft);
+    transition:background .2s,color .2s,transform .2s;
+  }
+  nav.links a:hover{background:var(--note-yellow);color:var(--ink);transform:translateY(-2px) rotate(-1.5deg);}
+  .nav .spacer{flex:1;}
+  .btn{
+    display:inline-flex;align-items:center;gap:7px;cursor:pointer;border:none;
+    font-family:inherit;font-weight:700;font-size:.98rem;
+    padding:10px 18px;border-radius:6px;
+    transition:transform .2s ease, box-shadow .2s ease, background .2s;
+  }
+  .btn-primary{
+    background:var(--accent);color:#fff;
+    box-shadow:0 4px 0 #8c2c25, var(--shadow);
+  }
+  .btn-primary:hover{transform:translateY(-2px) rotate(-1deg);box-shadow:0 6px 0 #8c2c25, var(--shadow-lift);}
+  .btn-ink{background:var(--ink);color:var(--paper);box-shadow:0 4px 0 #14120e,var(--shadow);}
+  .btn-ink:hover{transform:translateY(-2px) rotate(1deg);box-shadow:0 6px 0 #14120e,var(--shadow-lift);}
+  .btn-ghost{background:var(--paper);color:var(--ink);border:2px solid var(--ink);box-shadow:var(--shadow);}
+  .btn-ghost:hover{transform:translateY(-2px) rotate(-1deg);box-shadow:var(--shadow-lift);background:var(--note-mint);}
+
+  /* ============ HERO COLLAGE ============ */
+  .hero{position:relative;padding:48px 0 28px;}
+  .hero-grid{
+    display:grid;
+    grid-template-columns:1.15fr .85fr;
+    gap:34px;align-items:start;
+  }
+
+  /* big torn headline note */
+  .headline-note{
+    background:var(--paper);
+    padding:34px 36px 40px;
+    transform:rotate(-1.5deg);
+    box-shadow:var(--shadow);
+    border-radius:4px;
+    position:relative;
+  }
+  .headline-note .tape{top:-14px;left:40px;transform:rotate(-6deg);}
+  .eyebrow{
+    display:inline-block;font-size:1.5rem;line-height:1;
+    color:var(--accent);transform:rotate(-2deg);margin-bottom:6px;
+  }
+  h1{
+    font-family:"DM Sans",sans-serif;
+    font-size:clamp(2.1rem,5vw,3.3rem);
+    line-height:1.12;margin:.1em 0 .35em;font-weight:700;letter-spacing:-.5px;
+  }
+  h1 .hl{position:relative;white-space:nowrap;}
+  h1 .hl svg{position:absolute;left:-4%;bottom:-12px;width:108%;height:18px;}
+  .lead{font-size:1.06rem;color:var(--ink-soft);max-width:38ch;margin:0 0 22px;}
+  .hero-btns{display:flex;gap:14px;flex-wrap:wrap;align-items:center;}
+  .scribble-arrow{position:absolute;right:-6px;bottom:-40px;width:120px;color:var(--teal);transform:rotate(6deg);}
+
+  /* right column: mascot sticker + a polaroid doodle stack */
+  .hero-side{position:relative;min-height:340px;}
+  .mascot-card{
+    position:relative;
+    background:var(--note-blue);
+    padding:18px 18px 10px;
+    width:230px;margin:0 auto;
+    transform:rotate(3deg);
+    box-shadow:var(--shadow);
+    border-radius:4px;
+  }
+  .mascot-card .tape{top:-13px;left:50%;margin-left:-54px;transform:rotate(2deg);}
+  .mascot-card .cap{display:block;text-align:center;font-size:1.55rem;color:var(--ink);margin-top:4px;}
+  .mascot-svg{display:block;width:170px;height:170px;margin:6px auto 0;}
+
+  .sticky-tip{
+    position:absolute;bottom:-6px;left:-16px;
+    background:var(--note-yellow);
+    width:150px;padding:14px 14px 16px;
+    transform:rotate(-7deg);
+    box-shadow:var(--shadow);border-radius:3px;
+    font-size:1.35rem;line-height:1.2;color:var(--ink);
+  }
+  .sticky-tip .pin{top:-9px;left:50%;margin-left:-9px;}
+
+  .stamp{
+    position:absolute;top:4px;right:-6px;
+    width:92px;height:92px;border-radius:50%;
+    border:3px solid var(--accent);color:var(--accent);
+    display:flex;align-items:center;justify-content:center;text-align:center;
+    transform:rotate(-12deg);font-size:1.25rem;line-height:1.05;
+    background:rgba(251,248,241,.4);
+    opacity:.85;
+  }
+
+  /* section heading on a note */
+  .sec-head{display:flex;align-items:center;gap:14px;margin:64px 0 30px;}
+  .sec-head .tag{
+    background:var(--ink);color:var(--paper);
+    font-size:.8rem;font-weight:700;letter-spacing:1px;
+    padding:5px 12px;border-radius:3px;transform:rotate(-2deg);
+  }
+  .sec-head h2{
+    font-family:"DM Sans",sans-serif;font-size:clamp(1.5rem,3.4vw,2rem);margin:0;font-weight:700;
+  }
+  .sec-head .scrib{font-size:1.5rem;color:var(--teal);transform:rotate(-3deg);}
+
+  /* ============ EXAM PHOTOS ============ */
+  .photos{display:flex;gap:26px;flex-wrap:wrap;justify-content:center;padding:6px 0;}
+  .photo{
+    background:#fff;padding:12px 12px 0;width:300px;
+    box-shadow:var(--shadow);border-radius:3px;position:relative;
+    transition:transform .22s ease, box-shadow .22s ease;
+  }
+  .photo:nth-child(1){transform:rotate(-3deg);}
+  .photo:nth-child(2){transform:rotate(1.5deg);margin-top:18px;}
+  .photo:nth-child(3){transform:rotate(-2deg);}
+  .photo:hover{transform:rotate(0) translateY(-8px) scale(1.02);box-shadow:var(--shadow-lift);z-index:10;}
+  .photo .frame{
+    height:150px;border-radius:2px;display:flex;align-items:center;justify-content:center;
+    color:var(--ink);overflow:hidden;position:relative;
+  }
+  .photo:nth-child(1) .frame{background:linear-gradient(135deg,#FCE5A0,#f4cf6a);}
+  .photo:nth-child(2) .frame{background:linear-gradient(135deg,#CDEAC0,#9bcf8e);}
+  .photo:nth-child(3) .frame{background:linear-gradient(135deg,#BFD8EE,#8db9e0);}
+  .photo .frame .big{font-size:2.5rem;font-weight:800;letter-spacing:1px;font-family:"DM Sans",sans-serif;}
+  .photo .cap{padding:12px 6px 4px;}
+  .photo .cap .pname{font-size:1.7rem;line-height:1;color:var(--ink);}
+  .photo .cap .pdesc{font-size:.92rem;color:var(--ink-soft);margin-top:4px;}
+  .photo .badge{
+    position:absolute;top:18px;right:-8px;
+    background:var(--accent);color:#fff;font-weight:700;font-size:.8rem;
+    padding:4px 12px;transform:rotate(4deg);box-shadow:var(--shadow);border-radius:3px;
+  }
+  .photo .badge.go{background:var(--teal);}
+  .photo .tape{top:-12px;left:50%;margin-left:-54px;transform:rotate(-3deg);width:96px;}
+
+  /* ============ FEATURES (sticky notes / index cards) ============ */
+  .features{
+    display:grid;grid-template-columns:repeat(3,1fr);
+    gap:32px 26px;padding:10px 0 4px;
+  }
+  .note{
+    padding:22px 20px 24px;position:relative;border-radius:3px;
+    box-shadow:var(--shadow);min-height:148px;
+    transition:transform .2s ease, box-shadow .2s ease;
+  }
+  .note:hover{transform:translateY(-6px) rotate(0);box-shadow:var(--shadow-lift);z-index:5;}
+  .note:nth-child(6n+1){background:var(--note-yellow);transform:rotate(-2deg);}
+  .note:nth-child(6n+2){background:var(--note-mint);transform:rotate(1.5deg);}
+  .note:nth-child(6n+3){background:var(--note-pink);transform:rotate(-1deg);}
+  .note:nth-child(6n+4){background:var(--note-blue);transform:rotate(2deg);}
+  .note:nth-child(6n+5){background:#fff;transform:rotate(-1.5deg);}
+  .note:nth-child(6n+6){background:var(--note-yellow);transform:rotate(1deg);}
+  /* index card lines for the white ones */
+  .note:nth-child(6n+5){
+    background-image:repeating-linear-gradient(transparent 0 31px, rgba(120,160,200,.25) 31px 32px);
+    background-position:0 44px;
+    border-left:3px solid rgba(200,68,59,.35);
+  }
+  .note .ico{
+    width:42px;height:42px;display:flex;align-items:center;justify-content:center;
+    background:rgba(255,255,255,.55);border-radius:8px;margin-bottom:12px;
+    box-shadow:inset 0 0 0 1.5px rgba(46,42,36,.25);
+  }
+  .note .ico svg{width:24px;height:24px;}
+  .note h3{margin:0 0 4px;font-size:1.45rem;font-family:"Caveat",cursive;line-height:1;}
+  .note p{margin:0;font-size:.93rem;color:var(--ink-soft);}
+  .note .clip{
+    position:absolute;top:-10px;right:16px;width:16px;height:40px;
+    border:3px solid #b7b1a2;border-bottom:none;border-radius:8px 8px 0 0;
+    box-shadow:0 2px 3px rgba(0,0,0,.15);
+  }
+
+  /* ============ STATS TICKET ============ */
+  .ticket{
+    margin:60px auto 0;max-width:880px;position:relative;
+    background:var(--ink);color:var(--paper);
+    border-radius:10px;padding:22px 20px;
+    transform:rotate(-1deg);
+    box-shadow:var(--shadow-lift);
+    display:grid;grid-template-columns:repeat(4,1fr);gap:10px;
+    background-image:radial-gradient(circle at 0 50%, var(--kraft) 11px, transparent 12px),
+                     radial-gradient(circle at 100% 50%, var(--kraft) 11px, transparent 12px);
+  }
+  .ticket .tape{top:-12px;left:50%;margin-left:-54px;transform:rotate(2deg);}
+  .ticket .stat{text-align:center;position:relative;}
+  .ticket .stat::after{
+    content:"";position:absolute;right:0;top:18%;height:64%;border-right:2px dashed rgba(255,255,255,.25);
+  }
+  .ticket .stat:last-child::after{display:none;}
+  .ticket .num{font-size:2.1rem;font-weight:800;font-family:"DM Sans",sans-serif;color:var(--note-yellow);line-height:1;}
+  .ticket .lbl{font-size:.9rem;margin-top:6px;color:#e8e0cf;}
+
+  /* ============ CTA ============ */
+  .cta-wrap{padding:42px 0 10px;text-align:center;position:relative;}
+  .cta{
+    display:inline-block;position:relative;
+    background:var(--note-mint);
+    padding:36px 52px;border-radius:5px;transform:rotate(-1deg);
+    box-shadow:var(--shadow-lift);
+  }
+  .cta .tape{top:-14px;left:30px;transform:rotate(-7deg);}
+  .cta .tape.r{left:auto;right:30px;transform:rotate(6deg);}
+  .cta h2{font-family:"Caveat",cursive;font-size:clamp(2rem,5vw,2.9rem);margin:0 0 6px;line-height:1;}
+  .cta p{margin:0 0 20px;color:var(--ink-soft);}
+
+  /* ============ FOOTER ============ */
+  footer{
+    margin-top:60px;border-top:2px dashed rgba(120,100,70,.35);
+    padding:28px 0 40px;color:var(--ink-soft);font-size:.92rem;
+  }
+  .foot{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;}
+  .foot .doodle-heart{color:var(--accent);}
+
+  /* ============ ANIMATIONS ============ */
+  @keyframes wobble{0%,100%{transform:rotate(-3deg);}50%{transform:rotate(3deg);}}
+  @keyframes blink{0%,92%,100%{transform:scaleY(1);}95%{transform:scaleY(.1);}}
+  @keyframes wave{0%,60%,100%{transform:rotate(0);}70%{transform:rotate(-22deg);}80%{transform:rotate(8deg);}90%{transform:rotate(-14deg);}}
+  @keyframes jitter{0%,100%{transform:translate(0,0);}25%{transform:translate(.4px,-.4px);}50%{transform:translate(-.3px,.3px);}75%{transform:translate(.3px,.2px);}}
+
+  .m-body{transform-box:fill-box;transform-origin:50% 80%;animation:wobble 3.2s ease-in-out infinite;}
+  .m-eye{transform-box:fill-box;transform-origin:center;animation:blink 4.5s infinite;}
+  .m-arm{transform-box:fill-box;transform-origin:18px 60px;animation:wave 5s ease-in-out infinite;}
+  .m-sketch{animation:jitter 1.2s steps(2) infinite;}
+
+  @media (prefers-reduced-motion:reduce){
+    .m-body,.m-eye,.m-arm,.m-sketch{animation:none !important;}
+    *{scroll-behavior:auto;}
+  }
+
+  /* ============ RESPONSIVE ============ */
+  @media (max-width:880px){
+    .hero-grid{grid-template-columns:1fr;}
+    .hero-side{min-height:320px;margin-top:18px;}
+    .features{grid-template-columns:repeat(2,1fr);}
+    .ticket{grid-template-columns:repeat(2,1fr);gap:22px 10px;}
+    .ticket .stat:nth-child(2)::after{display:none;}
+  }
+  @media (max-width:640px){
+    nav.links{display:none;}
+    .features{grid-template-columns:1fr;}
+    /* straighten everything on mobile */
+    .headline-note,.mascot-card,.sticky-tip,.stamp,
+    .photo,.photo:nth-child(1),.photo:nth-child(2),.photo:nth-child(3),
+    .note,.note:nth-child(6n+1),.note:nth-child(6n+2),.note:nth-child(6n+3),
+    .note:nth-child(6n+4),.note:nth-child(6n+5),.note:nth-child(6n+6),
+    .ticket,.cta,.brand{transform:rotate(0) !important;}
+    .photo{width:100%;max-width:340px;}
+    .sticky-tip{position:static;width:auto;margin:14px auto 0;max-width:340px;}
+    .stamp{top:-10px;right:8px;}
+    .hero-side{display:flex;flex-direction:column;align-items:center;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header>
+  <div class="wrap nav">
+    <span class="brand">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19c0-7 3-12 7-12s7 5 7 12"/><path d="M9 13l-3 6M15 13l3 6M8 9c1.2-1 2.6-1 4 0"/></svg>
+      claudehub
+    </span>
+    <nav class="links">
+      <a href="#">首页</a>
+      <a href="#exams">备考中心</a>
+      <a href="#features">背单词</a>
+      <a href="#features">题库</a>
+      <a href="#features">笔记</a>
+    </nav>
+    <span class="spacer"></span>
+    <button class="btn btn-primary">开始备考</button>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="wrap hero-grid">
+
+    <!-- headline torn note -->
+    <div class="headline-note">
+      <span class="tape t-pink"></span>
+      <span class="eyebrow marker">— 你的备考剪贴簿 —</span>
+      <h1>
+        一站搞定
+        <span class="hl">四六级
+          <svg viewBox="0 0 200 18" preserveAspectRatio="none"><path d="M2 12 C40 4 80 16 120 8 C150 2 180 12 198 6" fill="none" stroke="#C8443B" stroke-width="4" stroke-linecap="round"/></svg>
+        </span>
+        · 雅思
+      </h1>
+      <p class="lead">背单词、真题模考、错题本、学习计划与每日打卡，所有备考工具集中在一处。</p>
+      <div class="hero-btns">
+        <button class="btn btn-ink">进入备考中心</button>
+        <button class="btn btn-ghost">先背几个单词</button>
+        <svg class="scribble-arrow" viewBox="0 0 120 60" fill="none"><path d="M4 12 C30 8 60 30 70 48" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M70 48l-12-4M70 48l4-12" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+      </div>
+    </div>
+
+    <!-- mascot + sticky -->
+    <div class="hero-side">
+      <div class="mascot-card">
+        <span class="tape t-grey"></span>
+        <!-- DOODLE MASCOT: sketchy little cat-star -->
+        <svg class="mascot-svg m-sketch" viewBox="0 0 200 200" fill="none" stroke="#2E2A24" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="手绘吉祥物">
+          <g class="m-body">
+            <!-- head -->
+            <path d="M58 70 C50 40 60 30 70 42 C82 28 96 26 100 40 C104 26 120 28 130 44 C142 32 150 44 142 72" fill="#FCE5A0"/>
+            <path d="M55 95 C45 130 70 168 100 168 C130 168 156 132 145 96 C150 78 140 64 100 64 C62 64 51 78 55 95 Z" fill="#FCE5A0"/>
+            <!-- ears fill connect -->
+            <path d="M64 58 L74 44 L84 60 Z" fill="#FCE5A0"/>
+            <path d="M136 58 L126 44 L116 60 Z" fill="#FCE5A0"/>
+            <!-- eyes -->
+            <g class="m-eye"><circle cx="84" cy="104" r="5.5" fill="#2E2A24" stroke="none"/></g>
+            <g class="m-eye"><circle cx="118" cy="104" r="5.5" fill="#2E2A24" stroke="none"/></g>
+            <!-- blush -->
+            <circle cx="74" cy="120" r="6" fill="#F6C9CE" stroke="none"/>
+            <circle cx="128" cy="120" r="6" fill="#F6C9CE" stroke="none"/>
+            <!-- nose + smile -->
+            <path d="M97 116 q4 4 8 0" stroke-width="3"/>
+            <path d="M88 126 q13 12 26 0" stroke-width="3"/>
+            <!-- whiskers -->
+            <path d="M52 110 l16 3M52 122 l16 -1M148 110 l-16 3M148 122 l-16 -1" stroke-width="2.4"/>
+            <!-- little star on forehead -->
+            <path d="M100 74 l3 6 7 1 -5 5 1 7 -6 -3 -6 3 1 -7 -5 -5 7 -1 Z" fill="#C8443B" stroke="#C8443B" stroke-width="1.5"/>
+            <!-- waving arm -->
+            <g class="m-arm"><path d="M58 132 C40 124 30 108 28 92" stroke-width="3.6"/><path d="M28 92 l-7 5M28 92 l8 3M28 92 l-2 -8" stroke-width="3"/></g>
+          </g>
+        </svg>
+        <span class="cap hand">嗨，一起加油！</span>
+        <span class="stamp marker">每日<br/>打卡</span>
+      </div>
+
+      <div class="sticky-tip">
+        <span class="pin"></span>
+        <span class="hand">距离考试<br/>还剩 <b style="color:var(--accent);font-size:1.6rem">2</b> 天！</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EXAM PHOTOS ============ -->
+<section class="hero" id="exams">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="tag">EXAMS</span>
+      <h2>选你的考试</h2>
+      <span class="scrib hand">— 已贴在板上 —</span>
+    </div>
+    <div class="photos">
+
+      <div class="photo">
+        <span class="tape t-pink"></span>
+        <span class="badge">还剩 2 天</span>
+        <div class="frame"><span class="big">CET-4</span></div>
+        <div class="cap">
+          <div class="pname hand">英语四级</div>
+          <div class="pdesc">高频核心词 + 四项专练，稳扎稳打过线。</div>
+        </div>
+      </div>
+
+      <div class="photo">
+        <span class="tape t-blue"></span>
+        <span class="badge">还剩 2 天</span>
+        <div class="frame"><span class="big">CET-6</span></div>
+        <div class="cap">
+          <div class="pname hand">英语六级</div>
+          <div class="pdesc">进阶词汇 + 长难句突破，向高分冲刺。</div>
+        </div>
+      </div>
+
+      <div class="photo">
+        <span class="tape t-mint"></span>
+        <span class="badge go">报名中</span>
+        <div class="frame"><span class="big">IELTS</span></div>
+        <div class="cap">
+          <div class="pname hand">雅思 IELTS</div>
+          <div class="pdesc">学术词汇 + 四项分技能，听说读写全覆盖。</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ FEATURES ============ -->
+<section id="features">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="tag">TOOLBOX</span>
+      <h2>备考工具箱</h2>
+      <span class="scrib hand">— 撕下任意一张就开学 —</span>
+    </div>
+
+    <div class="features">
+
+      <div class="note">
+        <span class="clip"></span>
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#2E2A24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h11a1 1 0 0 1 1 1v15a1 1 0 0 1-1 1H6a2 2 0 0 1-2-2z"/><path d="M8 7h6M8 11h6"/></svg></div>
+        <h3>智能背单词</h3>
+        <p>按遗忘曲线智能复习，每天只背该背的。</p>
+      </div>
+
+      <div class="note">
+        <span class="clip"></span>
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#2E2A24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6l1 4H8z"/><rect x="5" y="7" width="14" height="13" rx="2"/><path d="M9 12h6M9 16h4"/></svg></div>
+        <h3>真题与模考</h3>
+        <p>历年真题分类练，全真模考估分。</p>
+      </div>
+
+      <div class="note">
+        <span class="clip"></span>
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#2E2A24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h11l3 3v13H5z"/><path d="M9 9l6 6M15 9l-6 6"/></svg></div>
+        <h3>错题本</h3>
+        <p>错题自动收集归类，反复攻克薄弱点。</p>
+      </div>
+
+      <div class="note">
+        <span class="clip"></span>
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#2E2A24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M4 9h16M8 3v4M16 3v4M9 14l2 2 4-4"/></svg></div>
+        <h3>学习计划</h3>
+        <p>按考试日期倒排，每天任务清清楚楚。</p>
+      </div>
+
+      <div class="note">
+        <span class="clip"></span>
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#2E2A24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.5 5 5.5.8-4 3.9 1 5.5L12 16l-5 2.7 1-5.5-4-3.9 5.5-.8z"/></svg></div>
+        <h3>打卡坚持</h3>
+        <p>连续打卡攒成就，把习惯坚持下去。</p>
+      </div>
+
+      <div class="note">
+        <span class="clip"></span>
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#2E2A24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3l5 5-11 11H5v-5z"/><path d="M13 6l5 5"/></svg></div>
+        <h3>我的笔记</h3>
+        <p>随手记录知识点，剪贴成自己的复习册。</p>
+      </div>
+
+    </div>
+
+    <!-- STATS TICKET -->
+    <div class="ticket">
+      <span class="tape t-mint"></span>
+      <div class="stat"><div class="num">3</div><div class="lbl">考试覆盖</div></div>
+      <div class="stat"><div class="num">5</div><div class="lbl">题型专练</div></div>
+      <div class="stat"><div class="num">6</div><div class="lbl">学习工具</div></div>
+      <div class="stat"><div class="num">免费</div><div class="lbl">免费使用</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA ============ -->
+<section class="cta-wrap">
+  <div class="wrap">
+    <div class="cta">
+      <span class="tape t-pink"></span>
+      <span class="tape t-blue r"></span>
+      <h2>准备好开始了吗？</h2>
+      <p>把所有备考工具贴进同一块板，今天就动笔。</p>
+      <button class="btn btn-primary" style="font-size:1.1rem;padding:14px 28px;">立即开始备考</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap foot">
+    <span class="brand" style="transform:rotate(-1deg);">claudehub</span>
+    <span>四六级 · 雅思 · 一站式备考剪贴簿</span>
+    <span>用 <span class="doodle-heart">♥</span> 手作 · © 2026 claudehub</span>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>claudehub — 一站搞定四六级 · 雅思</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,400;1,9..144,500&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#111111;
+    --paper:#FFFFFF;
+    --warm:#F4F2ED;
+    --red:#E63329;
+    --rule:#d9d6cf;
+    --muted:#6a6862;
+    --serif:"Fraunces","Songti SC","Source Serif 4",Georgia,serif;
+    --body:"Source Serif 4","PingFang SC","Microsoft YaHei",Georgia,serif;
+    --kicker-ls:.22em;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--body);
+    font-size:18px;
+    line-height:1.6;
+    font-weight:400;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+  .wrap{max-width:1240px;margin:0 auto;padding:0 40px;}
+  a{color:inherit;text-decoration:none;}
+
+  /* kickers / labels */
+  .kicker{
+    font-family:var(--body);
+    text-transform:uppercase;
+    letter-spacing:var(--kicker-ls);
+    font-size:12px;
+    font-weight:600;
+    color:var(--muted);
+  }
+  .kicker .dot{color:var(--red);}
+
+  /* link underline reveal */
+  .link{
+    font-family:var(--body);
+    font-weight:600;
+    color:var(--ink);
+    display:inline-block;
+    position:relative;
+    padding-bottom:2px;
+  }
+  .link::after{
+    content:"";
+    position:absolute;
+    left:0;bottom:0;
+    width:100%;height:1.5px;
+    background:var(--red);
+    transform:scaleX(0);
+    transform-origin:left;
+    transition:transform .42s cubic-bezier(.2,.7,.2,1);
+  }
+  .link:hover::after{transform:scaleX(1);}
+  .link.red{color:var(--red);}
+
+  hr.rule{border:none;border-top:1px solid var(--rule);margin:0;}
+  .thick-rule{border:none;border-top:2px solid var(--ink);margin:0;}
+
+  /* ===== Masthead ===== */
+  header.masthead{padding-top:22px;}
+  .topline{
+    display:flex;justify-content:space-between;align-items:baseline;
+    font-family:var(--body);font-size:11.5px;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--muted);padding-bottom:14px;
+  }
+  .topline .mid{letter-spacing:.18em;}
+  .masthead-title{
+    font-family:var(--serif);
+    font-weight:900;
+    font-size:clamp(46px,9vw,120px);
+    line-height:.9;
+    letter-spacing:-.02em;
+    text-align:center;
+    padding:10px 0 16px;
+  }
+  .masthead-title b{color:var(--red);font-weight:900;}
+  nav.mainnav{
+    display:flex;justify-content:center;align-items:center;gap:34px;
+    padding:13px 0;flex-wrap:wrap;
+  }
+  nav.mainnav a{
+    font-family:var(--body);
+    text-transform:uppercase;
+    letter-spacing:.16em;
+    font-size:12.5px;
+    font-weight:600;
+    color:var(--ink);
+    position:relative;
+  }
+  nav.mainnav a::after{
+    content:"";position:absolute;left:0;bottom:-4px;width:100%;height:1px;
+    background:var(--ink);transform:scaleX(0);transform-origin:left;
+    transition:transform .35s ease;
+  }
+  nav.mainnav a:hover::after{transform:scaleX(1);}
+  nav.mainnav a.cta{color:var(--red);}
+  nav.mainnav a.cta::after{background:var(--red);}
+
+  /* ===== Hero ===== */
+  .hero{padding:44px 0 30px;}
+  .hero-grid{
+    display:grid;
+    grid-template-columns:1fr 0.92fr;
+    gap:56px;
+    align-items:start;
+  }
+  .hero-kicker{margin-bottom:22px;display:block;}
+  .hero h1{
+    font-family:var(--serif);
+    font-weight:600;
+    font-size:clamp(44px,6.6vw,92px);
+    line-height:0.98;
+    letter-spacing:-.015em;
+  }
+  .hero h1 em{font-style:italic;font-weight:400;}
+  .hero h1 .amp{color:var(--red);font-style:italic;font-weight:400;}
+  .standfirst{
+    margin-top:30px;
+    font-size:21px;
+    line-height:1.62;
+    max-width:36ch;
+  }
+  .standfirst .dropcap{
+    float:left;
+    font-family:var(--serif);
+    font-weight:600;
+    font-size:84px;
+    line-height:.72;
+    padding:8px 12px 0 0;
+    color:var(--ink);
+  }
+  .hero-links{
+    margin-top:30px;display:flex;gap:30px;flex-wrap:wrap;
+    font-size:18px;
+  }
+
+  /* mascot column */
+  .mascot-col{
+    align-self:stretch;
+    display:flex;
+    flex-direction:column;
+    justify-content:flex-start;
+    border-left:1px solid var(--rule);
+    padding-left:48px;
+  }
+  .mascot-stage{
+    position:relative;
+    aspect-ratio:1/1.06;
+    background:var(--warm);
+    display:flex;align-items:center;justify-content:center;
+    overflow:hidden;
+  }
+  .mascot-stage .corner{
+    position:absolute;top:14px;left:16px;
+    font-family:var(--body);font-size:10.5px;letter-spacing:.18em;
+    text-transform:uppercase;color:var(--muted);
+  }
+  .mascot-stage .corner.r{left:auto;right:16px;}
+  .mascot-svg{width:78%;height:auto;display:block;}
+  .mascot-cap{
+    margin-top:14px;
+    font-family:var(--body);font-style:italic;font-size:14px;color:var(--muted);
+    line-height:1.45;
+  }
+
+  /* mascot animation */
+  .mascot-float{transform-origin:50% 90%;animation:sway 6.5s ease-in-out infinite;}
+  @keyframes sway{
+    0%,100%{transform:translateY(0) rotate(0deg);}
+    50%{transform:translateY(-8px) rotate(-1.2deg);}
+  }
+  .m-eye{transform-origin:center;animation:blink 5.2s ease-in-out infinite;}
+  @keyframes blink{
+    0%,92%,100%{transform:scaleY(1);}
+    95%,97%{transform:scaleY(0.08);}
+  }
+  .m-tail{transform-origin:78% 70%;animation:tail 4.2s ease-in-out infinite;}
+  @keyframes tail{
+    0%,100%{transform:rotate(0deg);}
+    50%{transform:rotate(7deg);}
+  }
+  .m-page{transform-origin:left center;animation:flutter 5.8s ease-in-out infinite;}
+  @keyframes flutter{
+    0%,100%{transform:rotateY(0deg) skewX(0deg);}
+    50%{transform:rotateY(0deg) skewX(-5deg) translateY(-2px);}
+  }
+  .m-ink{stroke-dasharray:3 0;}
+
+  /* ===== Exams ===== */
+  section{padding:66px 0;}
+  .section-head{
+    display:flex;justify-content:space-between;align-items:flex-end;
+    padding-bottom:18px;margin-bottom:0;border-bottom:2px solid var(--ink);
+  }
+  .section-head h2{
+    font-family:var(--serif);font-weight:600;font-size:clamp(28px,3.6vw,42px);
+    letter-spacing:-.01em;line-height:1;
+  }
+  .section-head .kicker{padding-bottom:6px;}
+
+  .exam-grid{display:grid;grid-template-columns:repeat(3,1fr);}
+  .exam{
+    padding:30px 28px 36px;
+    border-right:1px solid var(--rule);
+    position:relative;
+    transition:background .4s ease;
+  }
+  .exam:first-child{padding-left:0;}
+  .exam:last-child{border-right:none;padding-right:0;}
+  .exam:hover{background:var(--warm);}
+  .exam .num{
+    font-family:var(--serif);font-weight:300;font-size:60px;line-height:1;
+    color:var(--ink);display:block;margin-bottom:18px;
+  }
+  .exam .num span{color:var(--red);}
+  .exam .ekick{margin-bottom:12px;display:block;}
+  .exam h3{
+    font-family:var(--serif);font-weight:600;font-size:30px;line-height:1.05;
+    margin-bottom:14px;letter-spacing:-.01em;
+  }
+  .exam p{font-size:16.5px;color:#36352f;line-height:1.6;max-width:30ch;}
+  .exam .meta{
+    margin-top:18px;font-family:var(--body);font-size:12.5px;
+    letter-spacing:.06em;color:var(--muted);
+  }
+
+  /* ===== Features (warm) ===== */
+  .features{background:var(--warm);}
+  .feat-grid{
+    display:grid;grid-template-columns:repeat(3,1fr);
+    gap:0;border-top:1px solid var(--ink);
+  }
+  .feat{
+    padding:34px 30px 38px;
+    border-bottom:1px solid var(--rule);
+    border-right:1px solid var(--rule);
+    display:flex;gap:22px;
+    transition:background .35s ease;
+  }
+  .feat:nth-child(3n){border-right:none;}
+  .feat:nth-child(n+4){}
+  .feat:hover{background:#ece9e1;}
+  .feat .fnum{
+    font-family:var(--serif);font-weight:300;font-size:30px;line-height:1;
+    color:var(--red);min-width:48px;
+  }
+  .feat .ficon{margin-bottom:14px;}
+  .feat h4{
+    font-family:var(--serif);font-weight:600;font-size:23px;margin-bottom:8px;
+    letter-spacing:-.01em;
+  }
+  .feat p{font-size:15.5px;color:#403e37;line-height:1.55;max-width:28ch;}
+
+  /* ===== Pull quote ===== */
+  .pullquote{padding:96px 0;text-align:center;}
+  .pullquote blockquote{
+    font-family:var(--serif);
+    font-style:italic;
+    font-weight:400;
+    font-size:clamp(30px,5.2vw,62px);
+    line-height:1.12;
+    letter-spacing:-.01em;
+    max-width:18ch;
+    margin:0 auto;
+  }
+  .pullquote blockquote .q{color:var(--red);font-style:normal;}
+  .pullquote .pq-rule{width:64px;height:2px;background:var(--ink);margin:34px auto 0;}
+
+  /* ===== Stats ===== */
+  .stats{border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);}
+  .stats-row{display:grid;grid-template-columns:repeat(4,1fr);}
+  .stat{
+    padding:40px 24px;text-align:center;border-right:1px solid var(--rule);
+  }
+  .stat:last-child{border-right:none;}
+  .stat .n{
+    font-family:var(--serif);font-weight:600;font-size:54px;line-height:1;
+    letter-spacing:-.02em;
+  }
+  .stat .n em{color:var(--red);font-style:normal;}
+  .stat .l{
+    margin-top:12px;font-family:var(--body);text-transform:uppercase;
+    letter-spacing:.16em;font-size:11.5px;color:var(--muted);
+  }
+
+  /* ===== Closing CTA ===== */
+  .closing{padding:110px 0 100px;text-align:center;}
+  .closing .kicker{margin-bottom:24px;display:block;}
+  .closing h2{
+    font-family:var(--serif);font-weight:600;
+    font-size:clamp(40px,7vw,96px);line-height:1;letter-spacing:-.02em;
+  }
+  .closing .cta-link{
+    margin-top:38px;display:inline-block;font-size:24px;
+    font-family:var(--serif);font-style:italic;
+  }
+
+  /* ===== Footer ===== */
+  footer{border-top:2px solid var(--ink);padding:40px 0 56px;}
+  .foot-grid{
+    display:flex;justify-content:space-between;align-items:flex-start;
+    flex-wrap:wrap;gap:28px;
+  }
+  .foot-brand{
+    font-family:var(--serif);font-weight:900;font-size:30px;letter-spacing:-.01em;
+  }
+  .foot-brand b{color:var(--red);}
+  .foot-cols{display:flex;gap:60px;flex-wrap:wrap;}
+  .foot-col .kicker{display:block;margin-bottom:14px;}
+  .foot-col a{
+    display:block;font-size:15px;color:#3a3933;margin-bottom:8px;
+    transition:color .25s ease;
+  }
+  .foot-col a:hover{color:var(--red);}
+  .foot-fine{
+    margin-top:38px;padding-top:18px;border-top:1px solid var(--rule);
+    display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
+    font-family:var(--body);font-size:12px;letter-spacing:.04em;color:var(--muted);
+  }
+
+  /* image grayscale->color helper */
+  .gc{filter:grayscale(1);transition:filter .6s ease;}
+  .gc:hover{filter:grayscale(0);}
+
+  /* ===== Responsive ===== */
+  @media (max-width:980px){
+    .hero-grid{grid-template-columns:1fr 0.78fr;gap:38px;}
+    .mascot-col{padding-left:32px;}
+  }
+  @media (max-width:760px){
+    .exam-grid,.feat-grid,.stats-row{grid-template-columns:1fr;}
+    .exam{border-right:none;border-bottom:1px solid var(--rule);padding-left:0;padding-right:0;}
+    .exam:last-child{border-bottom:none;}
+    .feat{border-right:none;}
+    .feat:nth-child(3n){border-right:none;}
+    .stat{border-right:none;border-bottom:1px solid var(--rule);}
+    .stat:last-child{border-bottom:none;}
+  }
+  @media (max-width:640px){
+    body{font-size:17px;}
+    .wrap{padding:0 22px;}
+    .hero-grid{grid-template-columns:1fr;gap:44px;}
+    .mascot-col{border-left:none;padding-left:0;border-top:1px solid var(--rule);padding-top:32px;}
+    .mascot-stage{aspect-ratio:1/0.82;}
+    .mascot-svg{width:62%;}
+    nav.mainnav{gap:20px;}
+    .standfirst{max-width:none;}
+    .section-head{flex-direction:column;align-items:flex-start;gap:8px;}
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    .mascot-float,.m-eye,.m-tail,.m-page{animation:none!important;}
+    .link::after{transition:none;}
+    *{scroll-behavior:auto;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== Masthead ===== -->
+<header class="masthead">
+  <div class="wrap">
+    <div class="topline">
+      <span>第 06 期 · 2026 夏</span>
+      <span class="mid">备考季刊</span>
+      <span>2026 年 6 月 11 日</span>
+    </div>
+    <hr class="rule">
+    <div class="masthead-title">claude<b>hub</b></div>
+    <hr class="thick-rule">
+    <nav class="mainnav">
+      <a href="#">首页</a>
+      <a href="#">备考中心</a>
+      <a href="#">背单词</a>
+      <a href="#">题库</a>
+      <a href="#">笔记</a>
+      <a href="#" class="cta">开始备考 →</a>
+    </nav>
+    <hr class="rule">
+  </div>
+</header>
+
+<!-- ===== Hero ===== -->
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div class="hero-text">
+        <span class="kicker hero-kicker">本期封面 <span class="dot">·</span> 英语备考</span>
+        <h1>一站搞定<br><em>四六级</em> <span class="amp">·</span> 雅思</h1>
+        <p class="standfirst">
+          <span class="dropcap">背</span>单词、真题模考、错题本、学习计划与每日打卡，所有备考工具集中在一处。
+        </p>
+        <div class="hero-links">
+          <a href="#" class="link red">进入备考中心 →</a>
+          <a href="#" class="link">先背几个单词 →</a>
+        </div>
+      </div>
+
+      <!-- ===== Mascot ===== -->
+      <aside class="mascot-col">
+        <div class="mascot-stage">
+          <span class="corner">插画</span>
+          <span class="corner r">No. 06</span>
+          <svg class="mascot-svg" viewBox="0 0 240 260" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="一只读书的线描狐狸吉祥物">
+            <g class="mascot-float" stroke="#111111" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <!-- tail -->
+              <g class="m-tail">
+                <path class="m-ink" d="M64 168 C28 160 18 196 36 214 C46 224 70 222 84 206" fill="#F4F2ED"/>
+                <path class="m-ink" d="M50 200 C44 194 44 184 52 180" stroke="#E63329" stroke-width="2.2"/>
+              </g>
+              <!-- body -->
+              <path class="m-ink" d="M84 206 C80 170 92 150 120 150 C150 150 162 170 158 206 C156 224 140 232 120 232 C100 232 86 224 84 206 Z" fill="#FFFFFF"/>
+              <!-- chest accent -->
+              <path class="m-ink" d="M120 162 L120 224" stroke="#d9d6cf" stroke-width="1.6"/>
+              <!-- head -->
+              <path class="m-ink" d="M120 150 C96 150 82 132 82 110 C82 86 98 70 120 70 C142 70 158 86 158 110 C158 132 144 150 120 150 Z" fill="#FFFFFF"/>
+              <!-- ears -->
+              <path class="m-ink" d="M92 86 L80 50 L106 74" fill="#FFFFFF"/>
+              <path class="m-ink" d="M148 86 L160 50 L134 74" fill="#FFFFFF"/>
+              <path class="m-ink" d="M86 60 L84 52 L94 66" stroke="#E63329" stroke-width="2"/>
+              <path class="m-ink" d="M154 60 L156 52 L146 66" stroke="#E63329" stroke-width="2"/>
+              <!-- snout -->
+              <path class="m-ink" d="M104 116 C104 130 116 138 120 138 C124 138 136 130 136 116" fill="#FFFFFF"/>
+              <circle cx="120" cy="128" r="3.4" fill="#E63329" stroke="none"/>
+              <!-- eyes -->
+              <g class="m-eye"><path class="m-ink" d="M101 108 C104 104 110 104 113 108"/></g>
+              <g class="m-eye"><path class="m-ink" d="M127 108 C130 104 136 104 139 108"/></g>
+              <!-- whiskers -->
+              <path class="m-ink" d="M104 124 L86 122" stroke-width="1.5"/>
+              <path class="m-ink" d="M136 124 L154 122" stroke-width="1.5"/>
+              <!-- book -->
+              <g class="m-page">
+                <path class="m-ink" d="M78 196 L120 188 L120 224 L78 232 Z" fill="#F4F2ED"/>
+                <path class="m-ink" d="M120 188 L162 196 L162 232 L120 224 Z" fill="#FFFFFF"/>
+                <path class="m-ink" d="M120 188 L120 224" stroke-width="1.8"/>
+                <path class="m-ink" d="M88 204 L110 200 M88 212 L110 208" stroke="#E63329" stroke-width="1.4"/>
+                <path class="m-ink" d="M130 200 L152 204 M130 208 L152 212" stroke="#d9d6cf" stroke-width="1.4"/>
+              </g>
+            </g>
+          </svg>
+        </div>
+        <p class="mascot-cap">— 「小狐」，我们的常驻读者。每天陪你翻开一页新词。</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Exams ===== -->
+<section class="exams">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>三场考试，一处备战</h2>
+      <span class="kicker">选择你的赛道 <span class="dot">·</span> Exams</span>
+    </div>
+    <div class="exam-grid">
+      <article class="exam">
+        <span class="num">0<span>1</span></span>
+        <span class="kicker ekick">College English</span>
+        <h3>英语四级</h3>
+        <p>CET-4 · 高频核心词 + 四项专练，从听力到写作逐项打磨。</p>
+        <div class="meta">CET-4 · 还剩 2 天 · 高频核心词+四项专练</div>
+      </article>
+      <article class="exam">
+        <span class="num">0<span>2</span></span>
+        <span class="kicker ekick">College English</span>
+        <h3>英语六级</h3>
+        <p>CET-6 · 进阶词汇 + 长难句突破，啃下阅读与翻译硬骨头。</p>
+        <div class="meta">CET-6 · 还剩 2 天 · 进阶词汇+长难句突破</div>
+      </article>
+      <article class="exam">
+        <span class="num">0<span>3</span></span>
+        <span class="kicker ekick">International</span>
+        <h3>雅思 IELTS</h3>
+        <p>报名中 · 学术词汇 + 四项分技能，听说读写系统拆解。</p>
+        <div class="meta">IELTS · 报名中 · 学术词汇+四项分技能</div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Features ===== -->
+<section class="features">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>六件趁手的学习工具</h2>
+      <span class="kicker">编辑精选 <span class="dot">·</span> Toolkit</span>
+    </div>
+    <div class="feat-grid">
+      <div class="feat">
+        <span class="fnum">01</span>
+        <div>
+          <svg class="ficon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h12a2 2 0 0 1 2 2v12"/><path d="M4 5v12a2 2 0 0 0 2 2h12"/><path d="M8 9h6M8 13h4"/></svg>
+          <h4>智能背单词</h4>
+          <p>按遗忘曲线安排复习，新词与旧词科学穿插。</p>
+        </div>
+      </div>
+      <div class="feat">
+        <span class="fnum">02</span>
+        <div>
+          <svg class="ficon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h11l3 3v13H5z"/><path d="M9 11l2 2 4-4"/></svg>
+          <h4>真题与模考</h4>
+          <p>历年真题分类整理，全真模考还原考场节奏。</p>
+        </div>
+      </div>
+      <div class="feat">
+        <span class="fnum">03</span>
+        <div>
+          <svg class="ficon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4a8 8 0 1 0 8 8"/><path d="M20 4l-8 8"/><path d="M12 8v4l3 2"/></svg>
+          <h4>错题本</h4>
+          <p>错题自动归档，按知识点反复重练直到掌握。</p>
+        </div>
+      </div>
+      <div class="feat">
+        <span class="fnum">04</span>
+        <div>
+          <svg class="ficon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="1"/><path d="M4 9h16M8 3v4M16 3v4"/><path d="M9 14l2 2 4-4"/></svg>
+          <h4>学习计划</h4>
+          <p>按考试日期倒排进度，每天该学什么一目了然。</p>
+        </div>
+      </div>
+      <div class="feat">
+        <span class="fnum">05</span>
+        <div>
+          <svg class="ficon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.5 5.3 5.5.8-4 4 1 5.6L12 21l-5 2.7 1-5.6-4-4 5.5-.8z"/></svg>
+          <h4>打卡坚持</h4>
+          <p>每日打卡积累连胜，把坚持变成看得见的曲线。</p>
+        </div>
+      </div>
+      <div class="feat">
+        <span class="fnum">06</span>
+        <div>
+          <svg class="ficon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l3 3v15H6z"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>
+          <h4>我的笔记</h4>
+          <p>随手记录心得与例句，复习时一键调出温习。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Pull quote ===== -->
+<section class="pullquote">
+  <div class="wrap">
+    <blockquote><span class="q">“</span>把每天的零碎时间，变成稳稳的进步。<span class="q">”</span></blockquote>
+    <div class="pq-rule"></div>
+  </div>
+</section>
+
+<!-- ===== Stats ===== -->
+<section class="stats" style="padding:0;">
+  <div class="wrap" style="padding-left:0;padding-right:0;">
+    <div class="wrap">
+      <div class="stats-row">
+        <div class="stat"><div class="n"><em>3</em></div><div class="l">考试覆盖</div></div>
+        <div class="stat"><div class="n"><em>5</em></div><div class="l">题型专练</div></div>
+        <div class="stat"><div class="n"><em>6</em></div><div class="l">学习工具</div></div>
+        <div class="stat"><div class="n">免费</div><div class="l">免费使用</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Closing CTA ===== -->
+<section class="closing">
+  <div class="wrap">
+    <span class="kicker">最后一页 <span class="dot">·</span> 行动起来</span>
+    <h2>准备好开始了吗？</h2>
+    <a href="#" class="link red cta-link">立即开始备考 →</a>
+  </div>
+</section>
+
+<!-- ===== Footer ===== -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">claude<b>hub</b></div>
+        <p style="margin-top:12px;font-style:italic;color:var(--muted);max-width:30ch;font-size:15px;">
+          一本为备考者编辑的学习季刊。
+        </p>
+      </div>
+      <div class="foot-cols">
+        <div class="foot-col">
+          <span class="kicker">备考</span>
+          <a href="#">备考中心</a>
+          <a href="#">背单词</a>
+          <a href="#">题库</a>
+          <a href="#">笔记</a>
+        </div>
+        <div class="foot-col">
+          <span class="kicker">考试</span>
+          <a href="#">英语四级</a>
+          <a href="#">英语六级</a>
+          <a href="#">雅思 IELTS</a>
+        </div>
+        <div class="foot-col">
+          <span class="kicker">关于</span>
+          <a href="#">关于我们</a>
+          <a href="#">使用帮助</a>
+          <a href="#">联系</a>
+        </div>
+      </div>
+    </div>
+    <div class="foot-fine">
+      <span>© 2026 claudehub 备考季刊 · 第 06 期</span>
+      <span>用心编辑 · 免费使用 · 与你一起坚持</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
